@@ -39,3 +39,13 @@ jobs:
       - name: Find unused code
         run: npm run knip
         continue-on-error: true
+
+  # Auto-merges Dependabot patch and minor bumps once CI passes, using the
+  # shared workflow all of Frances's repos call. Major bumps get labeled and wait.
+  dependabot:
+    needs: [check]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: FrancesCoronel/workflows/.github/workflows/dependabot-automerge.yml@v1
+    permissions:
+      contents: write
+      pull-requests: write
