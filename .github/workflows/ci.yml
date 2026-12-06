@@ -45,7 +45,7 @@ jobs:
   dependabot:
     needs: [check]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
-    uses: FrancesCoronel/workflows/.github/workflows/dependabot-automerge.yml@v1
+    uses: FrancesCoronel/workflows/.github/workflows/dependabot-automerge.yml@b502794c5982ebf06a46d13abc515a61eaf384e7 # v1
     permissions:
       contents: write
       pull-requests: write
