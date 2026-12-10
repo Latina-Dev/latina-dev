@@ -23,6 +23,15 @@ const links = [
   },
 ];
 
+// Plain links in the page body, because agents find llms.txt by following links, not by guessing the path.
+// These are text and JSON routes, not pages, so they use <a> to keep the router from prefetching them.
+const agentLinks = [
+  { href: "/llms.txt", label: "llms.txt" },
+  { href: "/resources.md", label: "Resources (Markdown)" },
+  { href: "/members.json", label: "Members (JSON)" },
+  { href: "https://docs.latina.dev/#/pages/mcp-server", label: "MCP server", external: true },
+];
+
 const Footer = () => {
   return (
     <footer className={styles.footer}>
@@ -49,6 +58,17 @@ const Footer = () => {
               {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {link.label}
             </Link>
+          ))}
+        </nav>
+        <nav aria-label="For AI agents" className={styles.agents}>
+          <span className={styles.agentsLabel}>For AI agents</span>
+          {agentLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              {link.label}
+            </a>
           ))}
         </nav>
         <Link
