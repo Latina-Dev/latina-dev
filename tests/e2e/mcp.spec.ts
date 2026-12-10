@@ -31,6 +31,7 @@ test("MCP server initializes and lists its tools", async ({ request }) => {
     "search_members",
     "search_questions",
     "search_resources",
+    "search_writing",
   ]);
 });
 

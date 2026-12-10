@@ -14,6 +14,7 @@ No sign-in or API key is needed. It only returns what is already public on latin
 | `list_resource_categories` | List the resource categories, career stages and types, with how many resources each has and the page that lists them                                                               |
 | `search_ergs`              | Find Latinx employee resource groups (ERGs) by company or group name, each with a public source, plus the guide on making ERG work count toward promotion                          |
 | `search_questions`         | Find career questions members asked and answered in the Latina Dev Slack, with every answer and who gave it                                                                        |
+| `search_writing`           | Find blog posts members published on their own sites, by keyword or by member slug, newest first, each linking to the post and the author's profile                                |
 
 The server also offers three MCP resources for assistants that load context instead of calling tools: `https://latina.dev/resources.md`, every resource in one Markdown document, `https://latina.dev/ergs.md`, every ERG, and `https://latina.dev/questions.md`, every answered community question.
 

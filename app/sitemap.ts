@@ -8,6 +8,7 @@ import { getQuestions, questionsPath } from "@/lib/questions";
 import { resourceGroups, resourcesPath } from "@/lib/resources";
 import { resourceViewPages } from "@/lib/resourceViews";
 import { siteUrl } from "@/lib/site";
+import { getWriting, writingPath } from "@/lib/writing";
 
 import type { MetadataRoute } from "next";
 
@@ -43,6 +44,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: memberLastModified(member, useGit),
     }));
 
+  // Listed only once there are posts; the newest one dates the page
+  const writing = getWriting();
+  const writingPages: MetadataRoute.Sitemap = writing.length
+    ? [{ url: `${siteUrl}${writingPath}`, lastModified: new Date(writing[0].published) }]
+    : [];
+
   // Each question page changes when an answer is added, so its latest answer is its date
   const questions = getQuestions();
   const questionPages: MetadataRoute.Sitemap = questions.length
@@ -61,5 +68,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
-  return [...pages, ...questionPages, ...memberPages];
+  return [...pages, ...questionPages, ...writingPages, ...memberPages];
 }
