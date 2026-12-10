@@ -31,6 +31,10 @@ export const listWins = (profileId: string, userId?: string): Win[] => [
   ...((userId && userWins.get(userId)) || []),
 ];
 
+/** True when this member has logged wins of their own, which only they should see. */
+export const hasLoggedWins = (userId: string) =>
+  (userWins.get(userId)?.length ?? 0) > 0;
+
 export const addWin = (userId: string, win: Win) => {
   userWins.set(userId, [...(userWins.get(userId) ?? []), win]);
 };

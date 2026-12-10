@@ -38,7 +38,7 @@ Promotion is an economic mobility lever: level sets pay, equity and who gets the
 | ✍️ **Draft a note to my manager** | Claude drafts the note in the thread. Madrina never sends anything to her manager: she drafts, you decide |
 | 🗺️ **Plan next week** | A Monday-to-Friday plan around the priority, each day tied to a Staff competency |
 | 🏆 **Log a win** | Reply with one line. Claude rewrites it as a promo-ready bullet mapped to a ladder competency, and the App Home count updates |
-| 💬 **Coach** | DM or @mention Madrina with a question. Answers use her profile, gaps, focus map and only the curated resource shelf |
+| 💬 **Coach** | DM or @mention Madrina with a question. Answers use her profile, gaps, focus map and only the curated resource shelf. In a channel, answers that draw on wins you logged come back as a private reply only you can see |
 | ⏰ **Cron** | Turn on weekly check-ins in App Home and a Vercel cron sends you the same focus check every Friday at 23:00 UTC (3 PM Pacific in winter). It goes to everyone who opted in, and you can turn it off any time |
 | 🔌 **MCP connector** | Your own Claude can read your Madrina profile, gaps, wins and matched resources through `get_profile`, `list_wins` and `recommend`, so "am I on track for Staff?" gets answered from the same data as Slack |
 
