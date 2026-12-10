@@ -78,6 +78,10 @@ Instead of going through the hassle of using Excel, I would recommending trying 
 
 ![Airtable - 2017](https://i.imgur.com/JNN772I.png?1)
 
+### Applylane
+
+[Applylane](https://applylane.co/) is a free job application tracker. Its browser extension saves jobs from LinkedIn, Indeed and other job sites, and job emails you forward add new applications to your board. Tracking is unlimited and free, and it shows which job titles, sites and resume versions get you replies.
+
 ### Huntr
 
 [Huntr](http://huntr.co/) keeps track of every detail about your job applications - notes, dates, tasks, job descriptions, salaries, locations, company data and more.
