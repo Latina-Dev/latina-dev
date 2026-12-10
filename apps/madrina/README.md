@@ -99,7 +99,7 @@ slack run
 
 To deploy, create a separate Vercel project for this folder (set **Root Directory** to `apps/madrina`; the Latina Dev website keeps its own project), set the same env vars plus `SLACK_BOT_TOKEN`, a long random `CRON_SECRET` and Redis credentials (add Upstash Redis from the Vercel Marketplace, which sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`), and point the manifest URLs at `https://<your-app>.vercel.app/api/slack/events`.
 
-The weekly cron checks in with everyone who clicked **Turn on weekly check-ins** in App Home. Those opt-ins, and each person's last check-in thread, are saved in Redis in production and in `.data/madrina` in local dev. Without Redis credentials a deployed Madrina only remembers them in memory, so the cron will usually find nobody. `MADRINA_DEMO_USER_ID` is optional: if set, that Slack member always gets the check-in too.
+The weekly cron checks in with everyone who clicked **Turn on weekly check-ins** in App Home. Those opt-ins, and each person's last check-in thread, are saved in Redis in production and in `.data/madrina` in local dev. Without Redis credentials a deployed Madrina only remembers them in memory, so the cron will usually find nobody. `MADRINA_DEMO_USER_ID` is the Slack member who plays Ana: that member always gets the check-in and Ana's glue-work flags. Set it on Vercel. Locally, the first person to use Madrina is treated as Ana.
 
 Wins and the profile are still the synthetic Ana demo data and are not saved per person yet.
 

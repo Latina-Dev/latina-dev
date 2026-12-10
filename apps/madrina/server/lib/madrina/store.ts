@@ -40,15 +40,29 @@ export const addWin = (userId: string, win: Win) => {
 };
 
 /**
- * First Slack user who used Madrina: in the demo workspace, that person is treated as Ana.
- * It stays fixed after that, so a second person opening Madrina can't redirect Ana's
- * glue-work flags to themselves. MADRINA_DEMO_USER_ID wins when it is set.
+ * Who is Ana in the demo workspace. Locally, the first Slack user who uses Madrina is
+ * treated as Ana and it stays fixed after that. On Vercel that guess is off, because
+ * each instance and restart could pick a different person, which would let a second
+ * member redirect Ana's glue-work flags. There the recipient comes only from
+ * MADRINA_DEMO_USER_ID, so set it for any deployment.
  */
-let demoUser: string | undefined = process.env.MADRINA_DEMO_USER_ID;
+const isDeployed = Boolean(process.env.VERCEL);
+let demoUser: string | undefined;
+let warned = false;
 export const rememberDemoUser = (userId: string) => {
+  if (isDeployed) {
+    if (!process.env.MADRINA_DEMO_USER_ID && !warned) {
+      warned = true;
+      console.warn(
+        "MADRINA_DEMO_USER_ID is not set, so Ana's glue-work flags go to the seed workspace owner. Set it to the Slack member who should play Ana.",
+      );
+    }
+    return;
+  }
   demoUser ??= userId;
 };
-export const getDemoUser = () => process.env.MADRINA_DEMO_USER_ID ?? demoUser;
+export const getDemoUser = () =>
+  process.env.MADRINA_DEMO_USER_ID ?? (isDeployed ? undefined : demoUser);
 
 /** Which shelf card each user is looking at in App Home. */
 const shelfCursor = new Map<string, number>();

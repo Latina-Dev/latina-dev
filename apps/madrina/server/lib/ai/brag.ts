@@ -154,6 +154,7 @@ ${gapCompetencies.map((c) => `- ${c}: ${profile.target_level} expects "${expecta
   const lines: string[] = [
     `${profile.current_level} → ${profile.target_level} · ${profile.track} track · ${profile.team}`,
     `${wins.length} logged ${wins.length === 1 ? "win" : "wins"}, ${span}. ${provenance} Edit anything, then share it with whoever you choose.`,
+    "_Madrina drafted the bold summary lines. Check each one against the wins listed under it before you share this._",
     "",
   ];
   for (const s of sections) {
