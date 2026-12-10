@@ -4,6 +4,8 @@ Latina Dev publishes the member directory as JSON at [`https://latina.dev/member
 
 The feed is generated at build time from the files in `data/members`, so it updates whenever the site is redeployed.
 
+The same profiles are also at [`https://latina.dev/members.md`](https://latina.dev/members.md) as one Markdown file, one section per member with their bio, which is cheaper for an AI assistant to read. The [members page](https://latina.dev/members) advertises it with `<link rel="alternate" type="text/markdown">`.
+
 ## Format
 
 ```json

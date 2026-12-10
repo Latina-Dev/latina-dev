@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     title: questionsTitle,
     description: questionsDescription,
     path: questionsPath,
+    markdownPath: `${questionsPath}.md`,
   }),
   // An empty list has nothing for search engines yet
   ...(questions.length ? {} : { robots: { index: false, follow: true } }),
