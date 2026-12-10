@@ -9,6 +9,7 @@ overrides:
   minimatch: ^11.0.12
   cross-spawn: ^7.1.2
   tar: ^8.1.7
+  ws: ^8.23.2
 
 importers:
 
@@ -31,13 +32,13 @@ importers:
         version: 1.41.0
       '@vercel/slack-bolt':
         specifier: latest
-        version: 1.7.4(@slack/bolt@4.7.3(@types/express@5.0.6))(ws@8.22.1)
+        version: 1.7.4(@slack/bolt@4.7.3(@types/express@5.0.6))(ws@8.23.2)
       ai:
         specifier: ^6.0.27
         version: 6.0.323(zod@4.6.7)
       unstorage:
         specifier: ^1.17.6
-        version: 1.17.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.22.1))(db0@0.3.4)(ioredis@5.11.1)
+        version: 1.17.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.23.2))(db0@0.3.4)(ioredis@5.11.1)
       zod:
         specifier: ^4.3.5
         version: 4.6.7
@@ -68,7 +69,7 @@ importers:
         version: 17.4.2
       nitropack:
         specifier: ^2.13.0
-        version: 2.13.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.22.1))(bare-buffer@3.7.1)
+        version: 2.13.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.23.2))(bare-buffer@3.7.1)
       ora:
         specifier: ^8.2.0
         version: 8.2.0
@@ -963,7 +964,7 @@ packages:
     engines: {node: '>= 20'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
-      ws: '>=8'
+      ws: ^8.23.2
     peerDependenciesMeta:
       '@aws-sdk/credential-provider-web-identity':
         optional: true
@@ -2652,8 +2653,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.22.1:
-    resolution: {integrity: sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3248,7 +3249,7 @@ snapshots:
       '@types/node': 24.19.2
       '@types/ws': 8.18.2
       eventemitter3: 5.0.4
-      ws: 8.22.1
+      ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -3410,11 +3411,11 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/functions@3.11.0(ws@8.22.1)':
+  '@vercel/functions@3.11.0(ws@8.23.2)':
     dependencies:
       '@vercel/oidc': 4.0.7
     optionalDependencies:
-      ws: 8.22.1
+      ws: 8.23.2
 
   '@vercel/nft@1.11.1(rollup@4.68.0)':
     dependencies:
@@ -3443,12 +3444,12 @@ snapshots:
       '@vercel/cli-exec': 1.0.1
       jose: 5.10.0
 
-  '@vercel/slack-bolt@1.7.4(@slack/bolt@4.7.3(@types/express@5.0.6))(ws@8.22.1)':
+  '@vercel/slack-bolt@1.7.4(@slack/bolt@4.7.3(@types/express@5.0.6))(ws@8.23.2)':
     dependencies:
       '@slack/bolt': 4.7.3(@types/express@5.0.6)
       '@slack/logger': 5.0.0
       '@slack/oauth': 3.0.5
-      '@vercel/functions': 3.11.0(ws@8.22.1)
+      '@vercel/functions': 3.11.0(ws@8.23.2)
       commander: 14.0.3
       yaml: 2.9.1
       zod: 4.6.7
@@ -4390,7 +4391,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  nitropack@2.13.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.22.1))(bare-buffer@3.7.1):
+  nitropack@2.13.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.23.2))(bare-buffer@3.7.1):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.4.2
       '@rollup/plugin-alias': 6.0.1(rollup@4.68.0)
@@ -4457,7 +4458,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       unimport: 6.5.0(esbuild@0.28.2)(rollup@4.68.0)
       unplugin-utils: 0.3.2
-      unstorage: 1.17.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.22.1))(db0@0.3.4)(ioredis@5.11.1)
+      unstorage: 1.17.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.23.2))(db0@0.3.4)(ioredis@5.11.1)
       untyped: 2.0.0
       unwasm: 0.5.3
       youch: 4.1.1
@@ -5099,7 +5100,7 @@ snapshots:
       esbuild: 0.28.2
       rollup: 4.68.0
 
-  unstorage@1.17.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.22.1))(db0@0.3.4)(ioredis@5.11.1):
+  unstorage@1.17.6(@upstash/redis@1.41.0)(@vercel/functions@3.11.0(ws@8.23.2))(db0@0.3.4)(ioredis@5.11.1):
     dependencies:
       anymatch: 3.1.3
       chokidar: 5.0.0
@@ -5111,7 +5112,7 @@ snapshots:
       ufo: 1.6.4
     optionalDependencies:
       '@upstash/redis': 1.41.0
-      '@vercel/functions': 3.11.0(ws@8.22.1)
+      '@vercel/functions': 3.11.0(ws@8.23.2)
       db0: 0.3.4
       ioredis: 5.11.1
 
@@ -5171,7 +5172,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.22.1: {}
+  ws@8.23.2: {}
 
   wsl-utils@1.0.1:
     dependencies:
