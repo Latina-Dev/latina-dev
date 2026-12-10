@@ -2,6 +2,7 @@ import MemberDirectory from "@/components/MemberDirectory/MemberDirectory";
 
 import { getMembers } from "@/lib/getMembers";
 import { directoryLastUpdated } from "@/lib/memberDates";
+import { membersFeedPath } from "@/lib/membersMarkdown";
 import { getCountryViews, levelViews } from "@/lib/memberViews";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Browse our directory of Latina software engineers at the student, individual contributor, and leadership levels. Find and connect with Latina engineers across the industry.",
   path: "/members",
+  markdownPath: membersFeedPath,
 });
 
 export default async function MembersPage() {

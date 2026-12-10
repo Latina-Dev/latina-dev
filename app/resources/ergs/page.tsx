@@ -12,6 +12,7 @@ import {
   ergGuidePath,
   ergs,
   ergsDescription,
+  ergsFeedPath,
   ergsJsonLd,
   ergsPath,
   ergsTitle,
@@ -31,6 +32,7 @@ export const metadata: Metadata = pageMetadata({
   title: ergsTitle,
   description: ergsDescription,
   path: ergsPath,
+  markdownPath: `${ergsFeedPath}.md`,
 });
 
 const newErgUrl =
