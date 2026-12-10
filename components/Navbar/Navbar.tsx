@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { joinLabel, joinPath } from "@/lib/join";
+
 import MobileMenu from "./MobileMenu";
 import styles from "./Navbar.module.css";
 
 const links = [
   { href: "/members", label: "Directory" },
   { href: "/resources", label: "Resources" },
+  { href: "/find-support", label: "Find support" },
+  { href: "/questions", label: "Questions" },
   { href: "/conference", label: "Conference" },
   { href: "/#about", label: "About" },
 ];
@@ -28,8 +32,8 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/add-member" className={styles.cta}>
-            Add your profile
+          <Link href={joinPath} className={styles.cta}>
+            {joinLabel}
           </Link>
         </nav>
         {/* Works without JavaScript: <details> opens and closes the menu on phones */}
@@ -43,8 +47,8 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/add-member" className={styles.cta}>
-              Add your profile
+            <Link href={joinPath} className={styles.cta}>
+              {joinLabel}
             </Link>
           </nav>
         </MobileMenu>
