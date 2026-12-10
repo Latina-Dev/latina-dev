@@ -23,7 +23,9 @@ const appMentionCallback = async ({
         user: event.user,
         text: reply,
         blocks,
-        thread_ts,
+        // Slack only shows a threaded ephemeral when the thread already exists, so a
+        // top-level mention gets a top-level private reply.
+        ...(event.thread_ts ? { thread_ts: event.thread_ts } : {}),
       });
     } else {
       await say({ text: reply, blocks, thread_ts });
