@@ -45,18 +45,15 @@ async function main() {
     featureMilestones: data.featureMilestones === true,
   }));
 
-  // On a push, every member added in the last WELCOME_RECENT_DAYS days is a candidate, not only
-  // the push's own additions, so a run GitHub replaced while another was busy isn't lost.
-  // Anyone already welcomed is skipped, per the history.
+  // The named slugs, plus on a push every member added in the last WELCOME_RECENT_DAYS days, so a
+  // run GitHub replaced while another was busy isn't lost. Anyone already welcomed is skipped,
+  // per the history.
   const recentDays = Number(process.env.WELCOME_RECENT_DAYS || 0);
   const since = new Date(Date.now() - recentDays * 86400_000).toISOString().slice(0, 10);
-  const slugs = [
-    ...new Set(
-      recentDays
-        ? members.filter((member) => member.added >= since).map((member) => member.slug)
-        : process.argv.slice(2).filter(Boolean)
-    ),
-  ];
+  const recent = recentDays
+    ? members.filter((member) => member.added >= since).map((member) => member.slug)
+    : [];
+  const slugs = [...new Set([...process.argv.slice(2).filter(Boolean), ...recent])];
   const added = slugs.map((slug) => {
     const member = members.find((candidate) => candidate.slug === slug);
     if (!member) throw new Error(`no member profile named "${slug}" in data/members`);
