@@ -31,13 +31,16 @@ permissions:
 # One run at a time, so two runs can't welcome the same member. GitHub keeps only the newest
 # pending run, which is fine: every push or manual run also checks every profile merged in the
 # last 60 days (by git history, not the profile's added date) against the welcome history.
-# Pull request samples never post, so they get their own group and can't replace a real run.
+# Pull request samples never post, so they get their own group and can't replace a real run;
+# a manual run from another branch gets its own group too, and does nothing.
 concurrency:
-  group: member-welcome${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }}
+  group: member-welcome-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
   cancel-in-progress: false
 
 jobs:
   welcome:
+    # Manual runs only post from main
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,9 +67,9 @@ jobs:
               slugs="$slugs $(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'data/members/*.md' \
                 | sed -E 's|^data/members/(.*)\.md$|\1|' | tr '\n' ' ')"
             fi
-            # Plus every profile merged in the last 60 days that's still there, which covers a
+            # Plus every profile merged into main in the last 60 days (first-parent, so by merge date) that's still there, which covers a
             # run GitHub replaced while another was busy. Already welcomed ones are skipped.
-            for file in $(git log --since=60.days --diff-filter=A --name-only --format= -- 'data/members/*.md' | sort -u); do
+            for file in $(git log --first-parent --since=60.days --diff-filter=A --name-only --format= -- 'data/members/*.md' | sort -u); do
               if [ -f "$file" ]; then slugs="$slugs $(basename "$file" .md)"; fi
             done
           fi
