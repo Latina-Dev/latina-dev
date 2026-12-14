@@ -28,6 +28,8 @@ on:
 permissions:
   contents: read
 
+# One run at a time, so two runs can't welcome the same member. GitHub keeps only the newest
+# pending run, which is fine: each push run checks everyone added in the last 14 days.
 concurrency:
   group: member-welcome
   cancel-in-progress: false
@@ -58,8 +60,11 @@ jobs:
           elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             slugs=""
           else
+            # Only whether this push added a profile; the script then checks everyone added
+            # recently, which covers a push whose run GitHub replaced while another was running
             slugs=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'data/members/*.md' \
               | sed -E 's|^data/members/(.*)\.md$|\1|' | tr '\n' ' ')
+            if [ -n "$(echo "$slugs" | tr -d ' ')" ]; then echo "recent=14" >> "$GITHUB_OUTPUT"; fi
           fi
           slugs=$(echo "$slugs" | tr -s ' ' | sed 's/^ //; s/ $//')
           if ! echo "$slugs" | grep -Eq '^([a-z0-9-]+( [a-z0-9-]+)*)?$'; then
@@ -94,6 +99,7 @@ jobs:
           SLUGS: ${{ steps.members.outputs.slugs }}
           WELCOME_HISTORY: ${{ runner.temp }}/welcomes.json
           WELCOME_SAMPLE: ${{ github.event_name == 'pull_request' }}
+          WELCOME_RECENT_DAYS: ${{ steps.members.outputs.recent }}
           # Pull requests never post
           BUFFER_API_KEY: ${{ github.event_name != 'pull_request' && secrets.BUFFER_API_KEY || '' }}
           BUFFER_CHANNEL_ID: ${{ github.event_name != 'pull_request' && secrets.BUFFER_CHANNEL_ID || '' }}
