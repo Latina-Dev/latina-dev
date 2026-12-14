@@ -360,3 +360,19 @@
   font-size: 15px;
   color: var(--text-muted);
 }
+
+/* What joining means, on /add-member and the new-profile form */
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.terms strong {
+  color: var(--text-default);
+}

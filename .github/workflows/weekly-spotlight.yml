@@ -1,0 +1,105 @@
+name: Weekly spotlight
+
+# The weekly "Latina Dev of the Week" LinkedIn post for the Latina Dev page: one member who agreed
+# to be featured (featureMilestones), so everyone gets a turn before anyone is featured twice.
+# Weeks with nobody opted in post nothing. With the BUFFER_API_KEY and BUFFER_CHANNEL_ID secrets
+# set, the post and its share image are scheduled on the page through Buffer a day ahead, and a
+# closed issue records it. Without them, the issue is a draft assigned to Frances. Past spotlights
+# and welcomes are read from issues with the weekly-spotlight and member-welcome labels. On pull
+# requests that change the generator, it builds a draft and never posts.
+
+on:
+  schedule:
+    # Mondays, after the monthly post on the 1st
+    - cron: "0 15 * * 1"
+  workflow_dispatch:
+    inputs:
+      member:
+        description: "Profile to feature, e.g. frances-coronel (default: next member who opted in)"
+        required: false
+  pull_request:
+    paths:
+      - .github/workflows/weekly-spotlight.yml
+      - lib/weeklySpotlight.ts
+      - scripts/weekly-spotlight.ts
+      - scripts/share-image.ts
+
+permissions:
+  contents: read
+
+# A second run waits, so two runs can't pick from the same history
+concurrency:
+  group: weekly-spotlight
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Read past spotlights
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Fails the run if the lookup fails, rather than restarting the rotation from scratch
+        run: |
+          set -o pipefail
+          for label in weekly-spotlight member-welcome; do
+            gh issue list --repo "$GITHUB_REPOSITORY" --label "$label" --state all --limit 500 \
+              --json body,createdAt
+          done | jq -s add > "$RUNNER_TEMP/spotlights.json"
+      - name: Draft the post
+        env:
+          # Pull requests always render a sample, whether or not anyone has opted in
+          MEMBER: ${{ inputs.member || (github.event_name == 'pull_request' && 'frances-coronel') || '' }}
+          SPOTLIGHT_HISTORY: ${{ runner.temp }}/spotlights.json
+          # Pull requests never post
+          BUFFER_API_KEY: ${{ github.event_name != 'pull_request' && secrets.BUFFER_API_KEY || '' }}
+          BUFFER_CHANNEL_ID: ${{ github.event_name != 'pull_request' && secrets.BUFFER_CHANNEL_ID || '' }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+          BUFFER_DELAY_HOURS: ${{ vars.BUFFER_DELAY_HOURS }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: npx tsx scripts/weekly-spotlight.ts "$MEMBER"
+      # The steps below run even if something failed after Buffer scheduled the
+      # post, so it still gets its record and isn't posted again next week
+      - name: Check for a draft
+        if: always()
+        id: draft
+        run: if [ -f weekly-spotlight/issue.md ]; then echo "drafted=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload the share image
+        if: always() && steps.draft.outputs.drafted == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spotlight-image
+          path: weekly-spotlight/share-image.png
+          retention-days: 90
+      - name: Show the draft
+        if: always() && steps.draft.outputs.drafted == 'true'
+        run: cat weekly-spotlight/issue.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open the issue
+        if: always() && github.event_name != 'pull_request' && steps.draft.outputs.drafted == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create weekly-spotlight --repo "$GITHUB_REPOSITORY" --color 9e0001 --description "Weekly Latina Dev of the Week post draft" --force
+          title="LinkedIn post: $(head -1 weekly-spotlight/post.txt)"
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label weekly-spotlight --assignee FrancesCoronel --body-file weekly-spotlight/issue.md)
+          # A post Buffer scheduled needs nothing from Frances, so its issue is only a record
+          if [ -f weekly-spotlight/scheduled ]; then
+            gh issue close "$url" --reason completed
+          fi

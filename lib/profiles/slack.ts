@@ -53,7 +53,7 @@ export interface ReviewRequest {
   profileUrl?: string; // the live profile, for claims and edits
   linkedinName: string; // name on the LinkedIn account that signed in
   linkedinHandle: string; // handle the member typed, for opening their LinkedIn
-  email?: string; // for the Slack invite; never written to the repo
+  email?: string; // for the Slack invite and, for new members, the newsletter; never written to the repo
   note?: string; // anything the reviewer should know, e.g. no photo was found
 }
 
@@ -66,6 +66,22 @@ const kindLabels: Record<ReviewKind, string> = {
 // Slack mrkdwn treats these as formatting, so user text has them escaped
 const escape = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * What the Approve button carries: "<pull number>:<head sha>", and for a new member who agreed to
+ * the newsletter, ":<email>", so approving can subscribe them. Only Slack ever sees it.
+ */
+export const approveValue = (request: ReviewRequest) =>
+  `${request.pullNumber}:${request.headSha}${
+    request.kind === "new" && request.email ? `:${request.email}` : ""
+  }`;
+
+/** Read an Approve or Reject button's value back */
+export const parseReviewValue = (value: string) => {
+  const match = /^([1-9]\d*):([0-9a-f]{40})(?::([^\s:@]+@[^\s:@]+))?$/.exec(value);
+  if (!match) return undefined;
+  return { pullNumber: Number(match[1]), headSha: match[2], email: match[3] };
+};
 
 /**
  * Build the Slack message asking a maintainer to approve or reject a profile change
@@ -96,7 +112,7 @@ export const reviewMessage = (request: ReviewRequest) => {
             text: { type: "plain_text", text: "Approve" },
             style: "primary",
             action_id: "approve_profile",
-            value: `${request.pullNumber}:${request.headSha}`,
+            value: approveValue(request),
           },
           {
             type: "button",

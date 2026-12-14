@@ -1,7 +1,9 @@
 import { after } from "next/server";
 
+import { subscribeToNewsletter } from "@/lib/newsletter";
 import {
   approvePull,
+  closedNotMerged,
   NotMergeableError,
   OutdatedReviewError,
   rejectPull,
@@ -10,6 +12,7 @@ import {
   closeReviewMessage,
   isApprover,
   isValidSlackSignature,
+  parseReviewValue,
   replyInThread,
 } from "@/lib/profiles/slack";
 
@@ -20,6 +23,23 @@ interface BlockActionPayload {
   message: { ts: string; blocks?: { type: string; text?: { text: string } }[] };
   actions: { action_id: string; value: string }[];
 }
+
+/** Subscribe an approved new member, saying how it went in the review message's outcome */
+const addToNewsletter = async (email: string, summary?: string) => {
+  // The summary's first line is "*New profile: <name>*"
+  const name = /^\*[^:*]+: ([^*\n]+)\*/
+    .exec(summary ?? "")?.[1]
+    ?.replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+  try {
+    return (await subscribeToNewsletter({ email, name })) ? " Added to the newsletter." : "";
+  } catch (error) {
+    // The profile is approved either way; the organizer can add them to the list by hand
+    console.error(error);
+    return " Couldn't add them to the newsletter, so add them by hand.";
+  }
+};
 
 /**
  * Handles the Approve and Reject buttons on profile review messages in Slack.
@@ -55,18 +75,21 @@ export async function POST(request: Request) {
     return new Response(null, { status: 200 });
   }
 
-  // Buttons carry "<pull number>:<head sha>" for the commit the reviewer was shown
-  const match = /^([1-9]\d*):([0-9a-f]{40})$/.exec(action.value ?? "");
-  if (!match) return new Response("Invalid pull request", { status: 400 });
-  const pullNumber = Number(match[1]);
-  const headSha = match[2];
+  // Buttons carry "<pull number>:<head sha>" for the commit the reviewer was shown, and Approve on
+  // a new profile also carries the member's email for the newsletter
+  const review = parseReviewValue(action.value ?? "");
+  if (!review) return new Response("Invalid pull request", { status: 400 });
+  const { pullNumber, headSha, email } = review;
   const summary = payload.message.blocks?.find((block) => block.type === "section")?.text?.text;
 
   after(async () => {
     try {
       let outcome: string;
       if (action.action_id === "approve_profile") {
-        outcome = `Approved by <@${payload.user.id}>: ${await approvePull(pullNumber, headSha)}.`;
+        const result = await approvePull(pullNumber, headSha);
+        outcome = `Approved by <@${payload.user.id}>: ${result}.`;
+        // Only a profile that made it into the directory joins the newsletter
+        if (email && result !== closedNotMerged) outcome += await addToNewsletter(email, summary);
       } else if (action.action_id === "reject_profile") {
         outcome = `Rejected by <@${payload.user.id}>: ${await rejectPull(pullNumber, headSha)}.`;
       } else {

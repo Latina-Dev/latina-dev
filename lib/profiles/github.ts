@@ -177,6 +177,9 @@ const getProfilePull = async (number: number) => {
   return pull;
 };
 
+/** What approvePull says when the pull request was closed without merging */
+export const closedNotMerged = "closed, so it was not merged";
+
 /**
  * Merge an approved profile pull request once its required checks pass
  * @param number pull request number
@@ -186,7 +189,7 @@ const getProfilePull = async (number: number) => {
 export const approvePull = async (number: number, headSha: string) => {
   const pull = await getProfilePull(number);
   if (pull.merged) return "already merged";
-  if (pull.state === "closed") return "closed, so it was not merged";
+  if (pull.state === "closed") return closedNotMerged;
   if (pull.head.sha !== headSha) {
     throw new OutdatedReviewError();
   }

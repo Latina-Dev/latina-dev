@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { isApprover, isValidSlackSignature, reviewMessage } from "@/lib/profiles/slack";
+import {
+  isApprover,
+  isValidSlackSignature,
+  parseReviewValue,
+  reviewMessage,
+} from "@/lib/profiles/slack";
 
 const secret = "test-secret";
 const sign = (timestamp: string, body: string) =>
@@ -53,6 +58,45 @@ describe("reviewMessage", () => {
       actions.elements.map((button) => button.value),
       [`42:${"a".repeat(40)}`, `42:${"a".repeat(40)}`]
     );
+  });
+});
+
+describe("approve value", () => {
+  const request = {
+    pullNumber: 42,
+    headSha: "b".repeat(40),
+    pullUrl: "https://github.com/Latina-Dev/latina-dev/pull/42",
+    profileName: "Ana",
+    linkedinName: "Ana",
+    linkedinHandle: "ana-example",
+    email: "ana@example.com",
+  };
+  const values = (kind: "new" | "edit") =>
+    (
+      reviewMessage({ ...request, kind }).blocks[1] as { elements: { value: string }[] }
+    ).elements.map((button) => button.value);
+
+  it("carries a new member's email on Approve only, for the newsletter", () => {
+    assert.deepEqual(values("new"), [
+      `42:${"b".repeat(40)}:ana@example.com`,
+      `42:${"b".repeat(40)}`,
+    ]);
+    assert.deepEqual(values("edit"), [`42:${"b".repeat(40)}`, `42:${"b".repeat(40)}`]);
+  });
+
+  it("reads button values back", () => {
+    assert.deepEqual(parseReviewValue(`42:${"b".repeat(40)}:ana@example.com`), {
+      pullNumber: 42,
+      headSha: "b".repeat(40),
+      email: "ana@example.com",
+    });
+    assert.deepEqual(parseReviewValue(`7:${"c".repeat(40)}`), {
+      pullNumber: 7,
+      headSha: "c".repeat(40),
+      email: undefined,
+    });
+    assert.equal(parseReviewValue("0:abc"), undefined);
+    assert.equal(parseReviewValue(`42:${"b".repeat(40)}:not an email`), undefined);
   });
 });
 

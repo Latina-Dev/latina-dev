@@ -6,6 +6,8 @@ import { ProfileActionState, submitProfile } from "@/app/profile/actions";
 import { faCircleCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+import { joinTerms, joinTermsField } from "@/lib/joinTerms";
+
 import type { ProfileFormValues } from "@/lib/profiles/memberFile";
 import { CountryName, countryOptions } from "@/types/countries";
 import { memberLevels, openToOptions } from "@/types/members";
@@ -164,7 +166,11 @@ export default function ProfileForm({ initial, editing, claim }: Props) {
 
       <OpenToCheckboxes selected={initial.openTo ?? []} />
 
-      <MilestonesCheckbox checked={initial.featureMilestones ?? false} />
+      {editing ? (
+        <MilestonesCheckbox checked={initial.featureMilestones ?? false} />
+      ) : (
+        <JoinTermsCheckbox />
+      )}
 
       {editing && <PhotoCheckbox />}
 
@@ -334,9 +340,10 @@ function OpenToCheckboxes({ selected }: { selected: string[] }) {
 function MilestonesCheckbox({ checked }: { checked: boolean }) {
   return (
     <fieldset className={styles.fieldset}>
-      <legend className={styles.label}>Milestones</legend>
+      <legend className={styles.label}>Social media</legend>
       <span className={styles.hint} id="featureMilestones-hint">
-        Optional. Untick any time to stop.
+        Optional. Untick any time to stop new posts. To pull one that is already scheduled, email
+        hola@latina.dev.
       </span>
       <label className={styles.check}>
         <input
@@ -346,8 +353,35 @@ function MilestonesCheckbox({ checked }: { checked: boolean }) {
           defaultChecked={checked}
           aria-describedby="featureMilestones-hint"
         />
-        OK to feature my milestones (new roles, talks, launches, posts) on Latina Dev&apos;s social
-        accounts
+        OK to feature and tag me on Latina Dev&apos;s social accounts, like the LinkedIn page
+        (welcomes, spotlights, new roles, talks, launches, posts)
+      </label>
+    </fieldset>
+  );
+}
+
+/** New members agree to everything joining means, featured on social media included */
+function JoinTermsCheckbox() {
+  return (
+    <fieldset className={styles.fieldset}>
+      <legend className={styles.label}>Joining Latina Dev</legend>
+      <ul className={styles.terms} id="joinTerms-list">
+        {joinTerms.map((term) => (
+          <li key={term.title}>
+            <strong>{term.title}.</strong> {term.body}
+          </li>
+        ))}
+      </ul>
+      <label className={styles.check}>
+        <input
+          type="checkbox"
+          name={joinTermsField}
+          value="true"
+          required
+          aria-describedby="joinTerms-list"
+        />
+        I agree to be listed on latina.dev, findable through the MCP server, featured and tagged on
+        Latina Dev&apos;s LinkedIn page, and subscribed to the newsletter
       </label>
     </fieldset>
   );
