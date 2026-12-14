@@ -342,7 +342,7 @@ function MilestonesCheckbox({ checked }: { checked: boolean }) {
     <fieldset className={styles.fieldset}>
       <legend className={styles.label}>Social media</legend>
       <span className={styles.hint} id="featureMilestones-hint">
-        Optional. Untick any time to stop.
+        Optional. Untick any time to stop new posts.
       </span>
       <label className={styles.check}>
         <input

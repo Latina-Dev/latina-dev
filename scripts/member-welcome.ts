@@ -50,9 +50,13 @@ async function main() {
   // Anyone already welcomed is skipped, per the history.
   const recentDays = Number(process.env.WELCOME_RECENT_DAYS || 0);
   const since = new Date(Date.now() - recentDays * 86400_000).toISOString().slice(0, 10);
-  const slugs = recentDays
-    ? members.filter((member) => member.added >= since).map((member) => member.slug)
-    : process.argv.slice(2).filter(Boolean);
+  const slugs = [
+    ...new Set(
+      recentDays
+        ? members.filter((member) => member.added >= since).map((member) => member.slug)
+        : process.argv.slice(2).filter(Boolean)
+    ),
+  ];
   const added = slugs.map((slug) => {
     const member = members.find((candidate) => candidate.slug === slug);
     if (!member) throw new Error(`no member profile named "${slug}" in data/members`);

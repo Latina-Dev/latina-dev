@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { subscribeToNewsletter } from "@/lib/newsletter";
 import {
   approvePull,
+  closedNotMerged,
   NotMergeableError,
   OutdatedReviewError,
   rejectPull,
@@ -85,8 +86,10 @@ export async function POST(request: Request) {
     try {
       let outcome: string;
       if (action.action_id === "approve_profile") {
-        outcome = `Approved by <@${payload.user.id}>: ${await approvePull(pullNumber, headSha)}.`;
-        if (email) outcome += await addToNewsletter(email, summary);
+        const result = await approvePull(pullNumber, headSha);
+        outcome = `Approved by <@${payload.user.id}>: ${result}.`;
+        // Only a profile that made it into the directory joins the newsletter
+        if (email && result !== closedNotMerged) outcome += await addToNewsletter(email, summary);
       } else if (action.action_id === "reject_profile") {
         outcome = `Rejected by <@${payload.user.id}>: ${await rejectPull(pullNumber, headSha)}.`;
       } else {

@@ -14,10 +14,10 @@ Each welcome and spotlight is scheduled in Buffer a day ahead, with a share imag
 
 ## Consent
 
-Only members with `featureMilestones: true` in their profile are posted about.
+Only members with `featureMilestones: true` in their profile get a welcome or a spotlight. The monthly post is older and still names every member added that month, since everyone is opted in to discovery.
 
 - **New members** agree to it when they join. The form on `/profile` lists what joining means (listed on latina.dev, findable through the MCP server, featured and tagged on the LinkedIn page, and the newsletter) and won't send a new profile until they tick the box. The list lives in `lib/joinTerms.ts`.
-- **Existing members** joined before that, so they're asked first, in the LinkedIn message Frances sends with their claim link. They say yes by ticking "OK to feature and tag me on Latina Dev's social accounts" when they claim or edit their profile. Unticking it stops the posts.
+- **Existing members** joined before that, so they're asked first, in the LinkedIn message Frances sends with their claim link. They say yes by ticking "OK to feature and tag me on Latina Dev's social accounts" when they claim or edit their profile. Unticking it stops new posts. A post already scheduled in Buffer stays in the queue, so if someone asks to stop, delete their queued post in Buffer too.
 
 ## Tagging
 

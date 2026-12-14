@@ -32,6 +32,8 @@ export const subscribeToNewsletter = async (subscriber: Subscriber) => {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify(newsletterContact(subscriber, segmentId)),
+    // Runs after the Slack reply, so a slow Resend mustn't hold the function open
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
     throw new Error(`Resend contacts failed: ${response.status} ${await response.text()}`);

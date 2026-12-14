@@ -94,7 +94,6 @@ jobs:
             --json body > "$RUNNER_TEMP/welcomes.json"
       - name: Write the posts
         if: steps.members.outputs.slugs != ''
-        id: posts
         env:
           SLUGS: ${{ steps.members.outputs.slugs }}
           WELCOME_HISTORY: ${{ runner.temp }}/welcomes.json
@@ -109,19 +108,25 @@ jobs:
         run: |
           # shellcheck disable=SC2086 # one argument per slug
           npx tsx scripts/member-welcome.ts $SLUGS
-          if compgen -G "member-welcome/*.md" > /dev/null; then echo "written=true" >> "$GITHUB_OUTPUT"; fi
+      # The steps below run even if one member's post failed, so posts that
+      # Buffer already scheduled still get their record (and aren't posted twice)
+      - name: Check for written posts
+        if: always() && steps.members.outputs.slugs != ''
+        id: written
+        run: if compgen -G "member-welcome/*.md" > /dev/null; then echo "written=true" >> "$GITHUB_OUTPUT"; fi
       - name: Upload the share images
-        if: steps.posts.outputs.written == 'true'
+        if: always() && steps.written.outputs.written == 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: welcome-images
           path: member-welcome/*.png
           retention-days: 90
       - name: Show the posts
-        if: steps.posts.outputs.written == 'true'
+        if: always() && steps.written.outputs.written == 'true'
         run: cat member-welcome/*.md >> "$GITHUB_STEP_SUMMARY"
       - name: Open the issues
-        if: github.event_name != 'pull_request' && steps.posts.outputs.written == 'true'
+        if: always() && github.event_name != 'pull_request' && steps.written.outputs.written == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

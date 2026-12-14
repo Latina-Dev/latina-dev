@@ -27,6 +27,11 @@ on:
 permissions:
   contents: read
 
+# A second run waits, so two runs can't pick from the same history
+concurrency:
+  group: weekly-spotlight
+  cancel-in-progress: false
+
 jobs:
   draft:
     runs-on: ubuntu-latest
@@ -52,6 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         # Fails the run if the lookup fails, rather than restarting the rotation from scratch
         run: |
+          set -o pipefail
           for label in weekly-spotlight member-welcome; do
             gh issue list --repo "$GITHUB_REPOSITORY" --label "$label" --state all --limit 500 \
               --json body,createdAt
@@ -67,22 +73,26 @@ jobs:
           BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
           BUFFER_DELAY_HOURS: ${{ vars.BUFFER_DELAY_HOURS }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          npx tsx scripts/weekly-spotlight.ts "$MEMBER"
-          if [ -f weekly-spotlight/issue.md ]; then echo "drafted=true" >> "$GITHUB_OUTPUT"; fi
+        run: npx tsx scripts/weekly-spotlight.ts "$MEMBER"
+      # The steps below run even if something failed after Buffer scheduled the
+      # post, so it still gets its record and isn't posted again next week
+      - name: Check for a draft
+        if: always()
         id: draft
+        run: if [ -f weekly-spotlight/issue.md ]; then echo "drafted=true" >> "$GITHUB_OUTPUT"; fi
       - name: Upload the share image
-        if: steps.draft.outputs.drafted == 'true'
+        if: always() && steps.draft.outputs.drafted == 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: spotlight-image
           path: weekly-spotlight/share-image.png
           retention-days: 90
       - name: Show the draft
-        if: steps.draft.outputs.drafted == 'true'
+        if: always() && steps.draft.outputs.drafted == 'true'
         run: cat weekly-spotlight/issue.md >> "$GITHUB_STEP_SUMMARY"
       - name: Open the issue
-        if: github.event_name != 'pull_request' && steps.draft.outputs.drafted == 'true'
+        if: always() && github.event_name != 'pull_request' && steps.draft.outputs.drafted == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
