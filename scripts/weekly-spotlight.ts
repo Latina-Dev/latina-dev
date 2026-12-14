@@ -1,20 +1,25 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 
+import { bufferConfig, schedulePost, scheduleTime } from "@/lib/buffer";
 import { readMemberFiles } from "@/lib/getMembers";
 import {
   buildWeeklySpotlight,
   isoWeek,
   pastSpotlights,
   pickSpotlight,
+  scheduledPostIssue,
+  spotlightMarker,
   SpotlightMember,
-  WeeklySpotlight,
   weeklySpotlightIssue,
 } from "@/lib/weeklySpotlight";
 
-import { escapeHtml, fontFaces, memberPhoto, owlMark, renderShareImage } from "./share-image";
+import { memberCardHtml, renderShareImage } from "./share-image";
 
-// Drafts this week's "Latina Dev of the Week" LinkedIn post and its share image.
+// This week's "Latina Dev of the Week" LinkedIn post and its share image.
 // Usage: tsx scripts/weekly-spotlight.ts [member-slug]
+// With BUFFER_API_KEY and BUFFER_CHANNEL_ID set, it schedules the post on the Latina Dev page
+// through Buffer, a day ahead (BUFFER_DELAY_HOURS), and writes weekly-spotlight/scheduled so the
+// workflow files its issue as a closed record. Otherwise the issue is a draft for Frances to post.
 // Without a slug, it picks a member who opted in (featureMilestones), using past spotlight issues, read from the JSON
 // file at SPOTLIGHT_HISTORY (the output of `gh issue list --json body,createdAt`). Writes
 // weekly-spotlight/post.txt, weekly-spotlight/issue.md and weekly-spotlight/share-image.png. Set
@@ -27,43 +32,6 @@ const readHistory = () => {
   const path = process.env.SPOTLIGHT_HISTORY;
   if (!path || !existsSync(path)) return [];
   return pastSpotlights(JSON.parse(readFileSync(path, "utf8")));
-};
-
-const shareImageHtml = ({ member }: WeeklySpotlight) => {
-  const photo = memberPhoto(member.slug);
-  const details = [
-    member.affiliation,
-    member.countries?.length ? `Roots in ${member.countries.join(" · ")}` : undefined,
-    member.location ? `Based in ${member.location}` : undefined,
-  ].filter(Boolean) as string[];
-  return `<!doctype html>
-<html><head><meta charset="utf-8"><style>
-${fontFaces()}
-* { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 627px; background: #9e0001; color: #fff; font-family: Latina, sans-serif;
-  padding: 64px 72px; display: flex; gap: 64px; align-items: center; }
-.photo { flex: none; width: 400px; height: 400px; border-radius: 50%; border: 8px solid #fff;
-  object-fit: cover; background: #fff; }
-main { display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-width: 0; }
-header { display: flex; align-items: center; gap: 20px; font-weight: 900; font-size: 34px; letter-spacing: 1px; }
-header img { height: 64px; }
-.kicker { font-weight: 700; font-size: 30px; letter-spacing: 2px; text-transform: uppercase; opacity: .92; }
-h1 { font-weight: 900; font-size: 84px; line-height: 1; margin-top: 12px; }
-.details { font-weight: 500; font-size: 30px; margin-top: 6px; line-height: 1.3; }
-h1 + .details { margin-top: 20px; }
-footer { font-weight: 500; font-size: 26px; opacity: .92; }
-</style></head><body>
-${photo ? `<img class="photo" src="${photo}" alt="">` : ""}
-<main>
-  <header><img src="${owlMark()}" alt="">LATINA DEV</header>
-  <div>
-    <p class="kicker">Latina Dev of the Week</p>
-    <h1>${escapeHtml(member.name)}</h1>
-    ${details.map((line) => `<p class="details">${escapeHtml(line)}</p>`).join("")}
-  </div>
-  <footer>latina.dev/members/${member.slug}</footer>
-</main>
-</body></html>`;
 };
 
 async function main() {
@@ -98,9 +66,37 @@ async function main() {
 
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/post.txt`, spotlight.text + "\n");
-  writeFileSync(`${outDir}/issue.md`, weeklySpotlightIssue(spotlight, process.env.RUN_URL));
-  await renderShareImage(shareImageHtml(spotlight), `${outDir}/share-image.png`);
+  const imagePath = `${outDir}/share-image.png`;
+  await renderShareImage(memberCardHtml(member, "Latina Dev of the Week"), imagePath);
   console.log(spotlight.text);
+
+  // Someone picked by hand who hasn't opted in on their profile gets a draft, never an automatic post
+  const buffer = member.featureMilestones ? bufferConfig() : undefined;
+  if (!buffer) {
+    writeFileSync(`${outDir}/issue.md`, weeklySpotlightIssue(spotlight, process.env.RUN_URL));
+    return;
+  }
+  const post = await schedulePost(buffer, {
+    text: spotlight.text,
+    dueAt: scheduleTime(new Date(), Number(process.env.BUFFER_DELAY_HOURS || 24)),
+    image: {
+      file: readFileSync(imagePath),
+      filename: `latina-dev-of-the-week-${member.slug}.png`,
+      altText: `Latina Dev of the Week: ${member.name}`,
+    },
+  });
+  writeFileSync(
+    `${outDir}/issue.md`,
+    scheduledPostIssue({
+      marker: spotlightMarker(member.slug),
+      label: "This week's Latina Dev of the Week post",
+      member,
+      text: spotlight.text,
+      dueAt: new Date(post.dueAt),
+    })
+  );
+  writeFileSync(`${outDir}/scheduled`, `${post.id}\n`);
+  console.log(`Scheduled in Buffer as ${post.id} for ${post.dueAt}`);
 }
 
 main().catch((error) => {

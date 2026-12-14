@@ -1,0 +1,132 @@
+name: Member welcome
+
+# Welcomes new members on the Latina Dev LinkedIn page once their profile is approved and merged.
+# New members agree to be featured when they join (featureMilestones); anyone without it, or
+# already welcomed, is skipped. With the BUFFER_API_KEY and BUFFER_CHANNEL_ID secrets set, each
+# post and its share image are scheduled through Buffer a day ahead, and a closed issue labeled
+# member-welcome records it. Without them, the issue is a draft assigned to Frances. On pull
+# requests that change the generator, it builds a sample and never posts.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/members/*.md"
+  workflow_dispatch:
+    inputs:
+      members:
+        description: "Profiles to welcome, space-separated, e.g. ana-lopez bea-ruiz"
+        required: true
+  pull_request:
+    paths:
+      - .github/workflows/member-welcome.yml
+      - lib/buffer.ts
+      - lib/memberWelcome.ts
+      - scripts/member-welcome.ts
+      - scripts/share-image.ts
+
+permissions:
+  contents: read
+
+concurrency:
+  group: member-welcome
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Enough history to see which profiles the push added
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find new members
+        id: members
+        env:
+          INPUT_MEMBERS: ${{ inputs.members }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            slugs="$INPUT_MEMBERS"
+          elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            slugs="frances-coronel"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            slugs=""
+          else
+            slugs=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- 'data/members/*.md' \
+              | sed -E 's|^data/members/(.*)\.md$|\1|' | tr '\n' ' ')
+          fi
+          slugs=$(echo "$slugs" | tr -s ' ' | sed 's/^ //; s/ $//')
+          if ! echo "$slugs" | grep -Eq '^([a-z0-9-]+( [a-z0-9-]+)*)?$'; then
+            echo "::error::Member slugs must be lowercase letters, digits and hyphens"
+            exit 1
+          fi
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+      - name: Setup Node
+        if: steps.members.outputs.slugs != ''
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        if: steps.members.outputs.slugs != ''
+        run: npm ci
+      - name: Install Chromium
+        if: steps.members.outputs.slugs != ''
+        run: npx playwright install --with-deps chromium
+      - name: Read past welcomes
+        if: steps.members.outputs.slugs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Fails the run if the lookup fails, rather than welcoming someone twice
+        run: |
+          gh issue list --repo "$GITHUB_REPOSITORY" --label member-welcome --state all --limit 1000 \
+            --json body > "$RUNNER_TEMP/welcomes.json"
+      - name: Write the posts
+        if: steps.members.outputs.slugs != ''
+        id: posts
+        env:
+          SLUGS: ${{ steps.members.outputs.slugs }}
+          WELCOME_HISTORY: ${{ runner.temp }}/welcomes.json
+          WELCOME_SAMPLE: ${{ github.event_name == 'pull_request' }}
+          # Pull requests never post
+          BUFFER_API_KEY: ${{ github.event_name != 'pull_request' && secrets.BUFFER_API_KEY || '' }}
+          BUFFER_CHANNEL_ID: ${{ github.event_name != 'pull_request' && secrets.BUFFER_CHANNEL_ID || '' }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+          BUFFER_DELAY_HOURS: ${{ vars.BUFFER_DELAY_HOURS }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # shellcheck disable=SC2086 # one argument per slug
+          npx tsx scripts/member-welcome.ts $SLUGS
+          if compgen -G "member-welcome/*.md" > /dev/null; then echo "written=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload the share images
+        if: steps.posts.outputs.written == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: welcome-images
+          path: member-welcome/*.png
+          retention-days: 90
+      - name: Show the posts
+        if: steps.posts.outputs.written == 'true'
+        run: cat member-welcome/*.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open the issues
+        if: github.event_name != 'pull_request' && steps.posts.outputs.written == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create member-welcome --repo "$GITHUB_REPOSITORY" --color 9e0001 --description "LinkedIn welcome post for a new member" --force
+          for body in member-welcome/*.md; do
+            slug=$(basename "$body" .md)
+            name=$(sed -n 's/^Welcome to Latina Dev, \(.*\)!$/\1/p' "$body" | head -1)
+            url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "LinkedIn welcome: ${name:-$slug}" \
+              --label member-welcome --assignee FrancesCoronel --body-file "$body")
+            # A post Buffer scheduled needs nothing from Frances, so its issue is only a record
+            if [ -f "member-welcome/$slug.scheduled" ]; then
+              gh issue close "$url" --reason completed
+            fi
+          done

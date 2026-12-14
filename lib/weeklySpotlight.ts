@@ -2,11 +2,12 @@ import { siteUrl } from "@/lib/site";
 
 import { MemberLevel } from "@/types/members";
 
-// Drafts the weekly "Latina Dev of the Week" LinkedIn post for the Latina Dev page: one member,
-// picked so everyone gets a turn before anyone is featured twice. Frances posts it herself, since
-// posting to a LinkedIn page through the API needs LinkedIn's approval. Being in the directory
-// isn't consent to be featured on social media, so only members who ticked "OK to feature my
-// milestones" (featureMilestones in their profile) are picked.
+// The weekly "Latina Dev of the Week" LinkedIn post for the Latina Dev page: one member, picked so
+// everyone gets a turn before anyone is featured twice. It's scheduled through Buffer (lib/buffer.ts)
+// when that's set up, and otherwise drafted in an issue for Frances to post. Being in the directory
+// isn't consent to be featured on social media, so only members with featureMilestones in their
+// profile are picked: new members agree to it when they join, and existing members tick "OK to
+// feature and tag me" when they claim or edit their profile.
 
 export interface SpotlightMember {
   name: string;
@@ -88,7 +89,7 @@ const countryPhrase = (country: string) =>
   country === "Dominican Republic" ? `the ${country}` : country;
 
 /** "a, b and c" */
-const joinAnd = (items: string[]) =>
+export const joinAnd = (items: string[]) =>
   items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
 /** The bio as plain text, cut at a sentence end near `max` characters */
@@ -117,8 +118,36 @@ export const buildWeeklySpotlight = ({
   const firstName = member.name.split(" ")[0];
   const profileUrl = `${siteUrl}/members/${member.slug}`;
 
-  const intro = [
-    `Meet ${member.name}`,
+  const sections = [
+    // The first line is all LinkedIn shows before "see more"
+    `Latina Dev of the Week: ${member.name}`,
+    memberIntro(member),
+    // Bios are often written in the first person, so they're quoted
+    member.bio ? `In ${firstName}'s words: "${bioExcerpt(member.bio)}"` : "",
+    member.openTo?.length
+      ? `${firstName} is open to ${joinAnd(member.openTo.map((option) => option.toLowerCase()))}.`
+      : "",
+    `See ${firstName}'s profile: ${profileUrl}`,
+    `Connect with ${firstName} on LinkedIn: ${linkedinUrl(member.linkedin)}`,
+    joinCallToAction(memberCount),
+    "#LatinasInTech #WomenInTech #SoftwareEngineering #LatinaDevOfTheWeek",
+  ].filter(Boolean);
+
+  return { week, member, memberCount, text: sections.join("\n\n") };
+};
+
+/** A member's public LinkedIn profile */
+export const linkedinUrl = (handle: string) =>
+  `https://www.linkedin.com/in/${encodeURIComponent(handle)}`;
+
+/** The invitation every post ends with */
+export const joinCallToAction = (memberCount: number) =>
+  `Latina Dev is a free directory of ${memberCount} Latina software engineers, from students to leaders. Are you a Latina in software engineering? Add yourself at ${siteUrl}/add-member`;
+
+/** "Meet Ana López, Staff Engineer at Acme, with roots in Peru, based in Austin, TX." */
+export const memberIntro = (member: SpotlightMember, lead = `Meet ${member.name}`) =>
+  [
+    lead,
     // "Title at Company" reads as a description; a bare company or title goes in parentheses
     member.affiliation?.includes(" at ")
       ? `, ${member.affiliation}`
@@ -130,39 +159,27 @@ export const buildWeeklySpotlight = ({
     ".",
   ].join("");
 
-  const sections = [
-    // The first line is all LinkedIn shows before "see more"
-    `Latina Dev of the Week: ${member.name}`,
-    intro,
-    // Bios are often written in the first person, so they're quoted
-    member.bio ? `In ${firstName}'s words: "${bioExcerpt(member.bio)}"` : "",
-    member.openTo?.length
-      ? `${firstName} is open to ${joinAnd(member.openTo.map((option) => option.toLowerCase()))}.`
-      : "",
-    `See ${firstName}'s profile and connect: ${profileUrl}`,
-    `Latina Dev is a free directory of ${memberCount} Latina software engineers, from students to leaders. Are you a Latina in software engineering? Add yourself at ${siteUrl}/add-member`,
-    "#LatinasInTech #WomenInTech #SoftwareEngineering #LatinaDevOfTheWeek",
-  ].filter(Boolean);
+export const spotlightMarker = (slug: string) => `<!-- weekly-spotlight: ${slug} -->`;
 
-  return { week, member, memberCount, text: sections.join("\n\n") };
-};
-
-const marker = (slug: string) => `<!-- weekly-spotlight: ${slug} -->`;
-
-/** Slugs featured in past spotlight issues, from the marker each issue body carries */
+/**
+ * Slugs featured in past spotlight and welcome issues, from the marker each issue body carries.
+ * A member welcomed recently counts as featured, so they aren't spotlighted the week after.
+ */
 export const pastSpotlights = (issues: { body: string; createdAt: string }[]): PastSpotlight[] =>
   issues.flatMap(({ body, createdAt }) =>
-    [...body.matchAll(/<!-- weekly-spotlight: ([a-z0-9-]+) -->/g)].map((match) => ({
-      slug: match[1],
-      date: createdAt,
-    }))
+    [...body.matchAll(/<!-- (?:weekly-spotlight|member-welcome): ([a-z0-9-]+) -->/g)].map(
+      (match) => ({
+        slug: match[1],
+        date: createdAt,
+      })
+    )
   );
 
 /** The GitHub issue that delivers the draft to Frances */
 export const weeklySpotlightIssue = (spotlight: WeeklySpotlight, runUrl?: string) => {
   const { member } = spotlight;
   return [
-    marker(member.slug),
+    spotlightMarker(member.slug),
     `Here's a draft of this week's Latina Dev of the Week post (${spotlight.week}) for the Latina Dev LinkedIn page. Edit it as you like, then post it from the page.`,
     "",
     "```text",
@@ -171,7 +188,7 @@ export const weeklySpotlightIssue = (spotlight: WeeklySpotlight, runUrl?: string
     "",
     `**Share image:** download \`spotlight-image\` from the Artifacts of ${runUrl ? `[this run](${runUrl})` : "the workflow run"} and attach it to the post.`,
     "",
-    `**Tag on LinkedIn:** type @ and their name in the post to mention them: https://www.linkedin.com/in/${encodeURIComponent(member.linkedin)}`,
+    `**Tag on LinkedIn:** type @ and their name in the post to mention them: ${linkedinUrl(member.linkedin)}`,
     "",
     member.featureMilestones
       ? `${member.name} opted in to being featured on Latina Dev's social accounts.`
@@ -182,3 +199,43 @@ export const weeklySpotlightIssue = (spotlight: WeeklySpotlight, runUrl?: string
     .join("\n")
     .concat("\n");
 };
+
+/** "Tuesday, December 15, 2026 at 7:00 AM Pacific" */
+export const pacificTime = (date: Date) =>
+  `${date.toLocaleString("en-US", {
+    timeZone: "America/Los_Angeles",
+    dateStyle: "full",
+    timeStyle: "short",
+  })} Pacific`;
+
+/**
+ * The issue that records a post scheduled through Buffer, so the rotation knows who was featured.
+ * It's closed as soon as it's opened; it tells Frances how to add the tag in time.
+ */
+export const scheduledPostIssue = ({
+  marker,
+  label,
+  member,
+  text,
+  dueAt,
+}: {
+  marker: string; // e.g. <!-- weekly-spotlight: ana-lopez -->
+  label: string; // what the post is, e.g. "This week's Latina Dev of the Week post"
+  member: Pick<SpotlightMember, "name" | "linkedin">;
+  text: string;
+  dueAt: Date;
+}) =>
+  [
+    marker,
+    `${label} is scheduled on the Latina Dev LinkedIn page through Buffer for ${pacificTime(dueAt)}.`,
+    "",
+    "```text",
+    text,
+    "```",
+    "",
+    `**To tag ${member.name}:** before then, open the post in Buffer's queue and type @ and their name. LinkedIn only lets the page tag people who follow it, and Buffer's API can't add tags, so this is the one manual step. Skip it and the post still goes out with a link to their LinkedIn profile: ${linkedinUrl(member.linkedin)}`,
+    "",
+    "Nothing else to do: this issue is closed and only keeps track of who's been featured.",
+  ]
+    .join("\n")
+    .concat("\n");
