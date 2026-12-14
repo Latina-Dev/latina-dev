@@ -13,7 +13,6 @@ import { scheduledPostIssue, SpotlightMember } from "@/lib/weeklySpotlight";
 import { memberCardHtml, renderShareImage } from "./share-image";
 
 // Welcome posts on the Latina Dev LinkedIn page for newly approved members.
-// Usage: tsx scripts/member-welcome.ts <member-slug>...
 // or WELCOME_RECENT_DAYS=14 tsx scripts/member-welcome.ts, for everyone added in the last 14 days.
 // Skips anyone without featureMilestones and anyone already welcomed, per past welcome issues read
 // from the JSON file at WELCOME_HISTORY (`gh issue list --json body`). With BUFFER_API_KEY and
@@ -45,15 +44,9 @@ async function main() {
     featureMilestones: data.featureMilestones === true,
   }));
 
-  // The named slugs, plus on a push every member added in the last WELCOME_RECENT_DAYS days, so a
-  // run GitHub replaced while another was busy isn't lost. Anyone already welcomed is skipped,
-  // per the history.
-  const recentDays = Number(process.env.WELCOME_RECENT_DAYS || 0);
-  const since = new Date(Date.now() - recentDays * 86400_000).toISOString().slice(0, 10);
-  const recent = recentDays
-    ? members.filter((member) => member.added >= since).map((member) => member.slug)
-    : [];
-  const slugs = [...new Set([...process.argv.slice(2).filter(Boolean), ...recent])];
+  // The workflow passes the push's own additions plus every profile merged recently; anyone
+  // already welcomed is skipped, per the history
+  const slugs = [...new Set(process.argv.slice(2).filter(Boolean))];
   const added = slugs.map((slug) => {
     const member = members.find((candidate) => candidate.slug === slug);
     if (!member) throw new Error(`no member profile named "${slug}" in data/members`);
