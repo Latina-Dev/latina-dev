@@ -1,4 +1,6 @@
-# Storybook MCP
+---
+title: "Storybook MCP"
+---
 
 The [Storybook MCP server](https://storybook.js.org/blog/storybook-mcp-for-react/) lets AI tools like Claude Code read component stories and documentation directly, so they have accurate context when building UI.
 

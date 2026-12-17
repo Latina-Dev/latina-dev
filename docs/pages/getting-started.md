@@ -1,4 +1,6 @@
-# 1. Getting Started
+---
+title: "Getting Started"
+---
 
 ## Ways to Contribute
 
