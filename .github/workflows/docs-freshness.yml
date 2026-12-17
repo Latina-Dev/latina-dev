@@ -7,8 +7,8 @@ name: Docs freshness
 # - Weekly, Claude compares every one of those files with the code and opens (or updates) one pull
 #   request that corrects what drifted and deletes pages about things that no longer exist.
 #   Nothing merges on its own.
-# Uses a Claude subscription through the CLAUDE_CODE_OAUTH_TOKEN repository secret, the same one as
-# Claude Code Review (create one with `claude setup-token`). Until it's added, both jobs skip.
+# Uses a Claude subscription through the CLAUDE_CODE_OAUTH_TOKEN repository secret (create one with
+# `claude setup-token`). Until it's added, both jobs skip.
 # Pull requests opened with the default token don't start the required checks. Add a fine-grained
 # token with contents and pull request write access as the DOCS_FRESHNESS_TOKEN secret so they do;
 # without it, close and reopen the pull request to start them.

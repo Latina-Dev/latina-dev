@@ -1,8 +1,10 @@
 name: Monthly post
 
 # Drafts the monthly LinkedIn post for the Latina Dev page from last month's new members, resources
-# and guides, renders a share image, and opens an issue assigned to Frances with both. On pull
-# requests that change the generator, it builds last month's draft without opening an issue.
+# and guides, renders a share image, and opens an issue assigned to Frances with both. With a
+# BUFFER_API_KEY secret, it also saves the post and image as Buffer drafts in the channels listed in
+# the BUFFER_CHANNEL_IDS variable (organization in BUFFER_ORGANIZATION_ID). On pull requests that
+# change the generator, it builds last month's draft without opening an issue or Buffer drafts.
 
 on:
   schedule:
@@ -27,6 +29,8 @@ jobs:
     permissions:
       contents: read
       issues: write
+    env:
+      HAS_BUFFER_KEY: ${{ secrets.BUFFER_API_KEY != '' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,3 +68,11 @@ jobs:
           gh label create monthly-post --color 9e0001 --description "Monthly LinkedIn post draft" --force
           title="LinkedIn post for $(head -1 monthly-post/post.txt | sed 's/ on Latina Dev:.*//')"
           gh issue create --title "$title" --label monthly-post --assignee FrancesCoronel --body-file monthly-post/issue.md
+      - name: Save Buffer drafts
+        # Drafts only: nothing is published until someone schedules it in Buffer
+        if: github.event_name != 'pull_request' && env.HAS_BUFFER_KEY == 'true'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+          BUFFER_CHANNEL_IDS: ${{ vars.BUFFER_CHANNEL_IDS }}
+        run: npx tsx scripts/buffer-draft.ts
