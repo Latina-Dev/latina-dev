@@ -40,7 +40,7 @@ Fixes #92
 
 ## Checks
 
-We use several GitHub integrations/bots to make it easy to catch errors for every new PR created. CodeRabbit and Claude both review each PR and leave comments, so read through them before asking for a human review.
+We use several GitHub integrations/bots to make it easy to catch errors for every new PR created. CodeRabbit and Gemini both review each PR and leave comments, so read through them before asking for a human review.
 
 > Here's an example of how that would look like for a great PR.
 
