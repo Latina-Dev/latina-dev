@@ -39,12 +39,7 @@
       },
       {
         "group": "For developers and AI tools",
-        "pages": [
-          "pages/mcp-server",
-          "pages/members-feed",
-          "pages/seo",
-          "pages/storybook-mcp"
-        ]
+        "pages": ["pages/mcp-server", "pages/members-feed", "pages/seo", "pages/storybook-mcp"]
       },
       {
         "group": "About",
@@ -53,9 +48,7 @@
     ]
   },
   "navbar": {
-    "links": [
-      { "label": "GitHub", "href": "https://github.com/Latina-Dev/latina-dev" }
-    ],
+    "links": [{ "label": "GitHub", "href": "https://github.com/Latina-Dev/latina-dev" }],
     "primary": {
       "type": "button",
       "label": "Visit latina.dev",
