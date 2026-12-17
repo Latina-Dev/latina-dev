@@ -88,7 +88,7 @@ export default function PrivacyPage() {
 
           <h2>The MCP server</h2>
           <p>
-            The <a href="https://docs.latina.dev/#/pages/mcp-server">Latina Dev MCP server</a> at
+            The <a href="https://docs.latina.dev/pages/mcp-server">Latina Dev MCP server</a> at
             latina.dev/mcp lets AI assistants search the directory and resources. It is read-only
             and needs no account. It only returns information that is already public on latina.dev.
             We don&apos;t keep our own record of the searches assistants send, and we don&apos;t
