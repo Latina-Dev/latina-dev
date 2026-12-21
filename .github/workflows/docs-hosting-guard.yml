@@ -29,9 +29,13 @@ jobs:
             exit 0
           fi
           records="$(dig +short docs.latina.dev)"
+          if [ -z "$records" ]; then
+            echo "::error::dig returned no DNS answer for docs.latina.dev, so it's unknown whether it still points at GitHub Pages. Rerun this check."
+            exit 1
+          fi
           echo "docs.latina.dev resolves to:"
           echo "$records"
-          if echo "$records" | grep -Eq 'github\.io\.?$|^185\.199\.(108|109|110|111)\.153$'; then
+          if echo "$records" | grep -Eiq '(^|\.)github\.io\.?$|^185\.199\.(108|109|110|111)\.153$'; then
             echo "::error::This removes docs/index.html, but docs.latina.dev still points at GitHub Pages, so the docs site would go down. Point the docs DNS record at the new host first, confirm https://docs.latina.dev serves it, then rerun this check."
             exit 1
           fi
