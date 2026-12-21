@@ -14,14 +14,10 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: gemini-review-${{ github.event.pull_request.number || github.event.issue.number }}
-  cancel-in-progress: true
-
 jobs:
   review:
-    # Skip drafts, forks (they can't read the secret), Dependabot and the hourly questions sync.
-    # Comments only count on pull requests, from people with write access.
+    # Skip drafts, forks, Dependabot and the hourly questions sync. Comments only count on pull
+    # requests, from people with write access; the first step skips fork branches for those too.
     if: >-
       (github.event_name == 'pull_request' &&
         !github.event.pull_request.draft &&
@@ -34,6 +30,10 @@ jobs:
         contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Set on the job, not the workflow, so unrelated comments don't cancel a running review
+    concurrency:
+      group: gemini-review-${{ github.event.pull_request.number || github.event.issue.number }}
+      cancel-in-progress: true
     permissions:
       contents: read
       issues: write
@@ -41,27 +41,47 @@ jobs:
     env:
       HAS_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
     steps:
-      - name: Checkout code
+      - name: Check pull request source
+        id: source
         if: env.HAS_GEMINI_KEY == 'true'
+        # Comment payloads don't say where the branch lives, so ask the API. Fork branches are skipped.
+        run: |
+          head_repo=$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq .head.repo.full_name)
+          if [ "$head_repo" = "$REPOSITORY" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping: the branch is in $head_repo, not $REPOSITORY"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+      - name: Checkout code
+        if: steps.source.outputs.run == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Load review guide
-        if: env.HAS_GEMINI_KEY == 'true'
+      - name: Build review prompt
+        if: steps.source.outputs.run == 'true'
+        # The review command doesn't fill in the repository or PR number itself, and its file tools
+        # are off, so pass both and the review guide as the command's arguments
         run: |
           {
-            echo "ADDITIONAL_CONTEXT<<GUIDE_EOF"
+            echo "REVIEW_PROMPT<<PROMPT_EOF"
+            echo "/pr-code-review Review pull request #$PR_NUMBER in $REPOSITORY. Follow this review guide:"
+            echo
             cat .gemini/styleguide.md
-            echo "GUIDE_EOF"
+            echo "PROMPT_EOF"
           } >> "$GITHUB_ENV"
+        env:
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
       - name: Review pull request
-        if: env.HAS_GEMINI_KEY == 'true'
+        if: steps.source.outputs.run == 'true'
         uses: google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489 # v0.1.22
         env:
           GEMINI_CLI_TRUST_WORKSPACE: "true"
           GITHUB_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          PULL_REQUEST_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           workflow_name: gemini-review
@@ -81,4 +101,4 @@ jobs:
             }
           extensions: |
             ["https://github.com/gemini-cli-extensions/code-review"]
-          prompt: /pr-code-review
+          prompt: ${{ env.REVIEW_PROMPT }}
