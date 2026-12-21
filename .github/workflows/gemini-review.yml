@@ -36,7 +36,6 @@ jobs:
       cancel-in-progress: true
     permissions:
       contents: read
-      issues: write
       pull-requests: write
     env:
       HAS_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
