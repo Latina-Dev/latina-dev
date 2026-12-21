@@ -1,0 +1,38 @@
+name: Docs hosting guard
+
+# docs.latina.dev is served by GitHub Pages from the docs/ folder until its DNS points at another
+# host. On Dec 21, 2026 a pull request that moved the docs to Mintlify deleted docs/index.html
+# while the domain still pointed at GitHub Pages, and every docs page returned 404 until it was
+# reverted. This check fails any pull request that removes docs/index.html while the domain still
+# resolves to GitHub Pages. Switch the DNS first; then this check passes and the move can merge.
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  docs-hosting-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Keep the docs site up until DNS moves off GitHub Pages
+        run: |
+          if [ -f docs/index.html ]; then
+            echo "docs/index.html is still here, so GitHub Pages keeps serving the docs."
+            exit 0
+          fi
+          records="$(dig +short docs.latina.dev)"
+          echo "docs.latina.dev resolves to:"
+          echo "$records"
+          if echo "$records" | grep -Eq 'github\.io\.?$|^185\.199\.(108|109|110|111)\.153$'; then
+            echo "::error::This removes docs/index.html, but docs.latina.dev still points at GitHub Pages, so the docs site would go down. Point the docs DNS record at the new host first, confirm https://docs.latina.dev serves it, then rerun this check."
+            exit 1
+          fi
+          echo "docs.latina.dev no longer points at GitHub Pages, so removing the Docsify files is safe."
