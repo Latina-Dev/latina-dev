@@ -22,9 +22,7 @@
     "links:members": "tsx scripts/check-member-links.ts",
     "questions:sync": "tsx scripts/sync-slack-questions.ts",
     "links:resources": "tsx scripts/audit-resource-links.ts",
-    "logos:resources": "tsx scripts/fetch-resource-logos.ts",
-    "docs": "cd docs && npx --yes mint@latest dev --port 3333",
-    "docs:check": "cd docs && npx --yes mint@latest validate && npx --yes mint@latest broken-links"
+    "logos:resources": "tsx scripts/fetch-resource-logos.ts"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
@@ -71,6 +69,7 @@
     "autoprefixer": "^10.6.2",
     "babel-loader": "^10.1.1",
     "chromatic": "17.3.0",
+    "docsify-cli": "5.0.0-rc.4",
     "eslint": "^9.39.5",
     "eslint-plugin-storybook": "^10.6.5",
     "eslint-plugin-unused-imports": "4.4.1",

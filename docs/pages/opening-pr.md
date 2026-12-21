@@ -1,6 +1,4 @@
----
-title: "Opening a Pull Request"
----
+# 3. Opening a Pull Request
 
 ## A Good PR
 
