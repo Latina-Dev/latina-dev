@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit settings. Review guidance lives in AGENTS.md, which CodeRabbit reads by default.
+# The free open source plan is rate limited, so skip pull requests that don't need a review and
+# pause after two reviewed pushes. Comment "@coderabbitai review" to ask for another pass.
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+    ignore_usernames:
+      - dependabot[bot]
+    ignore_title_keywords:
+      - "[skip review]"
+    auto_pause_after_reviewed_commits: 2

@@ -1,6 +1,6 @@
 name: Gemini review
 
-# Reviews pull requests with Gemini CLI, using the review guide in .gemini/styleguide.md. It runs
+# Reviews pull requests with Gemini CLI, using the review guide in AGENTS.md. It runs
 # when a pull request opens or is marked ready, and when a maintainer comments "/gemini review".
 # Needs a GEMINI_API_KEY repository secret (a Gemini API key from Google AI Studio); without it,
 # the review step is skipped. Based on Google's example:
@@ -69,7 +69,7 @@ jobs:
             echo "REVIEW_PROMPT<<PROMPT_EOF"
             echo "/pr-code-review Review pull request #$PR_NUMBER in $REPOSITORY. Follow this review guide:"
             echo
-            cat .gemini/styleguide.md
+            cat AGENTS.md
             echo "PROMPT_EOF"
           } >> "$GITHUB_ENV"
         env:
