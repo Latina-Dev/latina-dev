@@ -1,6 +1,4 @@
----
-title: "Branding"
----
+# Branding
 
 ## Logo
 

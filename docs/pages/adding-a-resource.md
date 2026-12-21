@@ -1,6 +1,4 @@
----
-title: "Adding a Resource"
----
+# Adding a Resource
 
 Every card on [latina.dev/resources](https://latina.dev/resources) is one file in [`data/resources`](https://github.com/Latina-Dev/latina-dev/tree/main/data/resources). The same files feed [`/resources.json`](https://latina.dev/resources.json), [`/resources.md`](https://latina.dev/resources.md) and the [MCP server](/pages/mcp-server).
 

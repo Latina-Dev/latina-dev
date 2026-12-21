@@ -1,6 +1,4 @@
----
-title: "Adding an ERG"
----
+# Adding an ERG
 
 Every card on [latina.dev/resources/ergs](https://latina.dev/resources/ergs) is one file in [`data/ergs`](https://github.com/Latina-Dev/latina-dev/tree/main/data/ergs). The same files feed [`/ergs.json`](https://latina.dev/ergs.json), [`/ergs.md`](https://latina.dev/ergs.md) and the `search_ergs` tool on the [MCP server](/pages/mcp-server).
 

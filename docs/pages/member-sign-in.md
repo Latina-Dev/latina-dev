@@ -1,6 +1,4 @@
----
-title: "Member Sign-in"
----
+# Member Sign-in
 
 Members sign in at [latina.dev/profile](https://latina.dev/profile) with LinkedIn, the only sign-in method, to add a profile, claim an existing one, or edit their own. An organizer approves every submission in Slack before it goes live.
 

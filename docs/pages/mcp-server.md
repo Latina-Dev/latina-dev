@@ -1,6 +1,4 @@
----
-title: "MCP Server"
----
+# MCP Server
 
 Latina Dev runs a public, read-only [Model Context Protocol](https://modelcontextprotocol.io) server at **`https://latina.dev/mcp`**. It lets AI assistants like Claude, ChatGPT, Cursor and VS Code search the directory of Latina software engineers and the resources on [latina.dev/resources](https://latina.dev/resources), then link people to the right profile or community.
 

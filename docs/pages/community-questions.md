@@ -1,6 +1,4 @@
----
-title: "Community Questions"
----
+# Community Questions
 
 Members ask career questions in the **#ask** channel of the Latina Dev Slack and answer each other in threads. Every hour, a GitHub Action copies each answered thread to [latina.dev/questions](https://latina.dev/questions), so the answers help Latina engineers who aren't in the Slack yet, and the search engines and AI assistants they use.
 

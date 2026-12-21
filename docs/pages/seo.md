@@ -1,6 +1,4 @@
----
-title: "Search and Structured Data"
----
+# Search and Structured Data
 
 Latina Dev is built so search engines (Google, Bing) and AI search tools (ChatGPT, Claude, Perplexity, Google AI Mode) can find members and cite the site. Every page is rendered on the server, so crawlers that don't run JavaScript still see the full content.
 
