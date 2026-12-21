@@ -1,6 +1,4 @@
----
-title: "Local Development"
----
+# 2. Local Development
 
 ## Fork the repo
 
@@ -36,10 +34,8 @@ At this point, you are able to preview the website locally and can make changes 
 
 For documentation, we deploy that to [docs.latina.dev](https://docs.latina.dev).
 
-The docs run on [Mintlify](https://mintlify.com). Pages live in `docs/pages`, and the sidebar is set in `docs/docs.json`. To preview them:
+We run development using Docsify.
 
 ```bash
-npm run docs
+docsify serve docs
 ```
-
-Then open [http://localhost:3333](http://localhost:3333). Before you open a PR, `npm run docs:check` checks the build and every link.
