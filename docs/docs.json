@@ -39,7 +39,13 @@
       },
       {
         "group": "For developers and AI tools",
-        "pages": ["pages/mcp-server", "pages/members-feed", "pages/member-writing", "pages/seo", "pages/storybook-mcp"]
+        "pages": [
+          "pages/mcp-server",
+          "pages/members-feed",
+          "pages/member-writing",
+          "pages/seo",
+          "pages/storybook-mcp"
+        ]
       },
       {
         "group": "About",
