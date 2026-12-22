@@ -1,4 +1,6 @@
-# Welcome
+---
+title: "Welcome"
+---
 
 Welcome to Latina Dev! 🦉
 

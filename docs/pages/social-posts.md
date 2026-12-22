@@ -1,4 +1,6 @@
-# LinkedIn Posts and the Newsletter
+---
+title: "LinkedIn Posts and the Newsletter"
+---
 
 Latina Dev posts about members on the [Latina Dev LinkedIn page](https://www.linkedin.com/company/latina-dev) without anyone posting by hand, through [Buffer](https://buffer.com). LinkedIn only lets approved partners post to a page through its own API, and Buffer is one.
 
