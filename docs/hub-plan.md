@@ -170,7 +170,7 @@ flowchart LR
 - **Sign-in:** stays LinkedIn only, with ownership as files in `data/owners`. No roles table.
 - **MCP server:** reads the same folders, so every new content type gets a search tool for the cost of a schema.
 - **Madrina:** stays its own app and reads the public JSON feeds, never the site's code. Either side can change without breaking the other.
-- **Docs:** stay on docsify. Each new content type gets a contributor page.
+- **Docs:** moved from docsify to Mintlify in December 2026. Each new content type gets a contributor page.
 
 ## Phases
 

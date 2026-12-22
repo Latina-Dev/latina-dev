@@ -1,4 +1,6 @@
-# Benefits of Contributing
+---
+title: "Benefits of Contributing"
+---
 
 ## GitHub Profile
 
