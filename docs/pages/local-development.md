@@ -42,4 +42,4 @@ The docs run on [Mintlify](https://mintlify.com). Pages live in `docs/pages`, an
 npm run docs
 ```
 
-Then open [http://localhost:3333](http://localhost:3333). Before you open a PR, `npm run docs:check` checks the build and every link.
+Then open [http://localhost:3333](http://localhost:3333). Before you open a PR, `npm run docs:check` checks the build and links between docs pages. It doesn't check external links or anchors.
