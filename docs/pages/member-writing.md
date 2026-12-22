@@ -1,4 +1,6 @@
-# Member Writing
+---
+title: "Member Writing"
+---
 
 [latina.dev/writing](https://latina.dev/writing) lists blog posts that Latina Dev members publish on their own sites, newest first. Each member's three newest posts also show on her profile page.
 
