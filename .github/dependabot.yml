@@ -1,6 +1,8 @@
 # Keeps npm packages and GitHub Actions up to date.
 # Minor and patch updates arrive grouped in one monthly PR per ecosystem;
 # major updates still get their own PRs so breaking changes are reviewed one at a time.
+# New versions wait 7 days before they're proposed, so a bad release has time to be caught.
+# Security updates skip that wait.
 # Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
@@ -9,6 +11,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     groups:
       npm-minor-and-patch:
         update-types: ["minor", "patch"]
@@ -17,6 +21,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     groups:
       actions-minor-and-patch:
         update-types: ["minor", "patch"]
