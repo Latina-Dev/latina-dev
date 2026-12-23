@@ -29,7 +29,7 @@ const agentLinks = [
   { href: "/llms.txt", label: "llms.txt" },
   { href: "/resources.md", label: "Resources (Markdown)" },
   { href: "/members.json", label: "Members (JSON)" },
-  { href: "https://docs.latina.dev/#/pages/mcp-server", label: "MCP server", external: true },
+  { href: "https://docs.latina.dev/pages/mcp-server", label: "MCP server", external: true },
 ];
 
 const Footer = () => {
