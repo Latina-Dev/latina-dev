@@ -25,7 +25,10 @@ const mcpUrl = `${siteUrl}/mcp`;
 
 // Setup steps change often, so the page says when they were last reviewed against the vendor guides
 const checked = "2026-12-23";
-const checkedLabel = "December 23, 2026";
+const checkedLabel = new Date(checked).toLocaleDateString("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 
 // Each of these returned results from the live server when the steps were checked
 const examples = [

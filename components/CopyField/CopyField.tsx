@@ -9,6 +9,8 @@ interface Props {
   label: string; // what is copied, for screen readers, e.g. "MCP server address"
 }
 
+const buttonText = { idle: "Copy", copied: "Copied", failed: "Copy failed" };
+
 /** A read-only value with a button that copies it, such as the MCP server address */
 export default function CopyField({ value, label }: Props) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -33,7 +35,7 @@ export default function CopyField({ value, label }: Props) {
       <code className={styles.value}>{value}</code>
       <button type="button" className={styles.button} onClick={copy}>
         {/* The name stays "Copy …" so screen readers hear the result once, from the status below */}
-        <span aria-hidden="true">{status === "copied" ? "Copied" : "Copy"}</span>
+        <span aria-hidden="true">{buttonText[status]}</span>
         <span className={styles.srOnly}>Copy {label}</span>
       </button>
       <span role="status" className={styles.srOnly}>
