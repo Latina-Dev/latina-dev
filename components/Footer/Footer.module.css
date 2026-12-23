@@ -59,6 +59,7 @@
 }
 
 .agents a {
+  position: relative;
   padding: 6px 0;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -73,6 +74,15 @@
   display: flex;
   flex-basis: 100%;
   justify-content: flex-start;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 640px) {
@@ -90,13 +100,4 @@
   .agentsLabel {
     flex-basis: 100%;
   }
-}
-
-.visuallyHidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
