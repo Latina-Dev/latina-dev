@@ -2,9 +2,8 @@
  * The tools and platforms that keep Latina Dev running, shown on /built-with and in the README.
  *
  * `support` says how each one reaches us:
- * - "sponsored": the company gives us a paid plan for free (an open source program, a direct ask
- *   or a perk, like Slack Pro)
- * - "founder": Frances pays for it herself
+ * - "sponsored": the company gives us a paid plan for free (an open source program or a direct ask)
+ * - "founder": Frances covers it herself, out of pocket or through a perk of her own (like Slack Pro)
  * - "free": we use the company's free plan, often one made for open source projects
  *
  * Never list prices or dollar amounts here.
@@ -51,7 +50,7 @@ export const tools: Tool[] = [
     name: "Slack",
     url: "https://slack.com",
     use: "the members-only Latina Dev community",
-    support: "sponsored",
+    support: "founder",
     plan: "Pro",
   },
   {
@@ -125,7 +124,7 @@ export const supportGroups: { support: Support; title: string; blurb: string }[]
   {
     support: "founder",
     title: "Funded by our founder",
-    blurb: "Paid for out of pocket by Frances Coronel, who started and runs Latina Dev.",
+    blurb: "Covered by Frances Coronel, who started and runs Latina Dev.",
   },
   {
     support: "free",
