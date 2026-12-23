@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 
 const mcpUrl = `${siteUrl}/mcp`;
 
-// Setup steps change often, so the page says when they were last checked
+// Setup steps change often, so the page says when they were last reviewed against the vendor guides
 const checked = "2026-12-23";
 const checkedLabel = "December 23, 2026";
 
@@ -75,7 +75,7 @@ export default function UseWithAiPage() {
             <p>
               This is the Latina Dev <abbr title="Model Context Protocol">MCP</abbr> server. It is
               free, needs no sign-in or API key, and only shares what is already public on
-              latina.dev. Steps checked <time dateTime={checked}>{checkedLabel}</time>.
+              latina.dev. Steps last reviewed <time dateTime={checked}>{checkedLabel}</time>.
             </p>
           </section>
 
@@ -144,6 +144,7 @@ export default function UseWithAiPage() {
               </li>
             </ol>
             <p className={styles.note}>
+              These steps follow OpenAI&apos;s guide; menus may differ on your plan.{" "}
               <a href="https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt">
                 OpenAI&apos;s guide to custom MCP servers
               </a>

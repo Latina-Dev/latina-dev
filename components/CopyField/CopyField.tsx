@@ -32,8 +32,9 @@ export default function CopyField({ value, label }: Props) {
     <div className={styles.field}>
       <code className={styles.value}>{value}</code>
       <button type="button" className={styles.button} onClick={copy}>
-        {status === "copied" ? "Copied" : "Copy"}
-        <span className={styles.srOnly}> {label}</span>
+        {/* The name stays "Copy …" so screen readers hear the result once, from the status below */}
+        <span aria-hidden="true">{status === "copied" ? "Copied" : "Copy"}</span>
+        <span className={styles.srOnly}>Copy {label}</span>
       </button>
       <span role="status" className={styles.srOnly}>
         {status === "copied" && `${label} copied`}

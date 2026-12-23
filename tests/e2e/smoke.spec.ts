@@ -56,8 +56,8 @@ test("use with AI page copies the MCP address", async ({ page, context, browserN
   await page.goto("/use-with-ai");
   // Retry the click: a click that lands before React hydrates the button does nothing
   await expect(async () => {
-    await page.getByRole("button", { name: /Cop(y|ied) MCP server address/ }).click();
-    await expect(page.getByRole("button", { name: "Copied MCP server address" })).toBeVisible({
+    await page.getByRole("button", { name: "Copy MCP server address" }).click();
+    await expect(page.getByRole("status").getByText("MCP server address copied")).toBeAttached({
       timeout: 1000,
     });
   }).toPass();
