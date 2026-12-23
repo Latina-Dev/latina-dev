@@ -183,7 +183,7 @@ export default function UseWithAiPage() {
             </p>
             <CopyField
               value={`Read ${siteUrl}/llms.txt and use latina.dev to answer my question:`}
-              label="prompt"
+              label="starter prompt"
             />
             <p>
               For a whole list in one file, link <a href="/resources.md">resources.md</a>,{" "}
