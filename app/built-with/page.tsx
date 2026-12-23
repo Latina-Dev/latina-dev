@@ -38,8 +38,11 @@ export default function BuiltWithPage() {
       />
       <article className={`page-width ${articleStyles.article}`}>
         {supportGroups.map((group) => (
-          <section key={group.support} className={styles.group} aria-labelledby={group.support}>
-            <h2 id={group.support}>{group.title}</h2>
+          <section
+            key={group.support}
+            className={styles.group}
+            aria-labelledby={`built-with-${group.support}`}>
+            <h2 id={`built-with-${group.support}`}>{group.title}</h2>
             <p className={styles.blurb}>{group.blurb}</p>
             <ul className={styles.grid}>
               {toolsFor(group.support).map((tool) => (
@@ -47,6 +50,7 @@ export default function BuiltWithPage() {
                   <a href={tool.url} target="_blank" rel="noopener noreferrer">
                     {tool.name}
                     {tool.plan ? <span className={styles.plan}> {tool.plan}</span> : null}
+                    <span className={styles.visuallyHidden}> (opens in a new tab)</span>
                   </a>
                   <p>{tool.use}</p>
                 </li>
@@ -55,8 +59,8 @@ export default function BuiltWithPage() {
           </section>
         ))}
 
-        <section className={styles.group} aria-labelledby="help">
-          <h2 id="help">Help keep Latina Dev free</h2>
+        <section className={styles.group} aria-labelledby="built-with-help">
+          <h2 id="built-with-help">Help keep Latina Dev free</h2>
           <div className={articleStyles.body}>
             <p>
               <a href="https://github.com/Latina-Dev/latina-dev">Starring the repo</a> helps us
