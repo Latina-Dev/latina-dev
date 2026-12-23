@@ -1,4 +1,6 @@
-# Adding a New Member
+---
+title: "Adding a New Member"
+---
 
 > The easiest way to join is [latina.dev/add-member](https://latina.dev/add-member): sign in with LinkedIn and fill in the form, and it opens this pull request for you. See [Member Sign-in](/pages/member-sign-in). The steps below are for adding a profile by hand.
 
