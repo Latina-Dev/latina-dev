@@ -1,4 +1,6 @@
-# Members Data Feed
+---
+title: "Members Data Feed"
+---
 
 Latina Dev publishes the member directory as JSON at [`https://latina.dev/members.json`](https://latina.dev/members.json), so AI agents, scripts and other sites can read it without scraping HTML.
 
