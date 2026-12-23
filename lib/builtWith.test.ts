@@ -37,9 +37,15 @@ describe("built with", () => {
         .filter((index) => index > start);
       const text = body.slice(start, next.length ? Math.min(...next) : undefined);
       for (const tool of toolsFor(group.support)) {
-        // Match the tool as a link label or at the start of a list item, so a name inside
-        // another tool's line (like Vercel in the domain line) doesn't count
-        const listed = text.includes(`[${tool.name}](`) || text.includes(`\n- ${tool.name}`);
+        // A tool counts only where its own entry starts: a list item ("- [Name](" or "- Name")
+        // or an item in the inline free list ("[Name](" at the line start or after " · ").
+        // A link inside another entry, like Vercel in the domain line, doesn't count.
+        const listed = [
+          `\n- [${tool.name}](`,
+          `\n- ${tool.name}`,
+          `\n[${tool.name}](`,
+          ` · [${tool.name}](`,
+        ].some((entry) => text.includes(entry));
         assert.ok(listed, `README's ${group.title} list is missing ${tool.name}`);
       }
     }

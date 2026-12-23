@@ -37,7 +37,7 @@ export const tools: Tool[] = [
   {
     name: "Claude",
     url: "https://claude.com/product/claude-code",
-    use: "reviews every pull request and helps build new features",
+    use: "reviews pull requests and helps build new features",
     support: "founder",
   },
   {

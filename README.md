@@ -39,7 +39,7 @@ Latina Dev is free for everyone. Here's what keeps it running and who pays for i
 **Funded by our founder** (covered by [Frances Coronel](https://github.com/FrancesCoronel))
 
 - [Buffer](https://buffer.com): social posts for our LinkedIn page
-- [Claude](https://claude.com/product/claude-code): AI review on every pull request
+- [Claude](https://claude.com/product/claude-code): AI review on pull requests
 - latina.dev domain, registered through [Vercel](https://vercel.com/domains)
 - [Slack](https://slack.com) Pro: the members-only community
 
