@@ -1,0 +1,44 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import styles from "./CopyField.module.css";
+
+interface Props {
+  value: string;
+  label: string; // what is copied, for screen readers, e.g. "MCP server address"
+}
+
+/** A read-only value with a button that copies it, such as the MCP server address */
+export default function CopyField({ value, label }: Props) {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setStatus("copied");
+    } catch {
+      // Clipboard access can be blocked; the value is still selectable in the field
+      setStatus("failed");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus("idle"), 2500);
+  };
+
+  return (
+    <div className={styles.field}>
+      <code className={styles.value}>{value}</code>
+      <button type="button" className={styles.button} onClick={copy}>
+        {status === "copied" ? "Copied" : "Copy"}
+        <span className={styles.srOnly}> {label}</span>
+      </button>
+      <span role="status" className={styles.srOnly}>
+        {status === "copied" && `${label} copied`}
+        {status === "failed" && "Couldn't copy. Select the text and copy it instead."}
+      </span>
+    </div>
+  );
+}

@@ -1,0 +1,90 @@
+.page {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+.body {
+  max-width: 40em;
+  font-size: clamp(1.0625rem, 2vw, 1.1875rem);
+  line-height: 1.7;
+}
+
+.body section + section {
+  margin-top: 56px;
+}
+
+.body h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  margin-bottom: 0.5em;
+}
+
+.body p,
+.body ol,
+.body ul {
+  margin: 1em 0;
+}
+
+.body ol,
+.body ul {
+  padding-left: 1.4em;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body ul {
+  list-style: disc;
+}
+
+.body li::marker {
+  color: var(--text-brand);
+  font-weight: var(--weight-medium);
+}
+
+.body li + li {
+  margin-top: 0.5em;
+}
+
+.body a {
+  color: var(--text-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.body abbr {
+  text-decoration: none;
+}
+
+.note {
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+.code {
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card-tint);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.body .more {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-default);
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding-top: 40px;
+  }
+}

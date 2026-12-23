@@ -12,6 +12,7 @@ const pages = [
   "/profile",
   "/privacy",
   "/survey",
+  "/use-with-ai",
 ];
 
 for (const path of pages) {
@@ -47,4 +48,13 @@ test("find support shows results for the chosen stage and need", async ({ page }
 
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+});
+
+test("use with AI page copies the MCP address", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/use-with-ai");
+  await page.getByRole("button", { name: "Copy MCP server address" }).click();
+  await expect(page.getByRole("button", { name: "Copied MCP server address" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("https://latina.dev/mcp");
 });
