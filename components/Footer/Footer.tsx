@@ -60,14 +60,19 @@ const Footer = () => {
             </Link>
           ))}
         </nav>
-        <nav aria-label="For AI agents" className={styles.agents}>
-          <span className={styles.agentsLabel}>For AI agents</span>
+        <nav aria-labelledby="footer-agents-label" className={styles.agents}>
+          <span id="footer-agents-label" className={styles.agentsLabel}>
+            For AI agents
+          </span>
           {agentLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {link.label}
+              {link.external ? (
+                <span className={styles.visuallyHidden}> (opens in a new tab)</span>
+              ) : null}
             </a>
           ))}
         </nav>
