@@ -70,6 +70,9 @@ export const bioMarkdown = (content: string) => {
   return out.join("\n");
 };
 
+/** Escapes Markdown punctuation in plain-text fields such as names */
+const plain = (value: string) => value.replace(/[\\`*_[\]<>#|]/g, "\\$&");
+
 const memberSection = ({ slug, data, content }: MemberFile) => {
   const links = [
     `[Profile](${siteUrl}${membersPath}/${slug})`,
@@ -77,15 +80,15 @@ const memberSection = ({ slug, data, content }: MemberFile) => {
     data.github && `[GitHub](https://github.com/${data.github})`,
     data.twitter && `[X](https://x.com/${data.twitter})`,
     data.bluesky && `[Bluesky](https://bsky.app/profile/${data.bluesky})`,
-    data.website && `[Website](${data.website})`,
-    data.blog && `[Blog](${data.blog})`,
+    data.website && `[Website](<${data.website}>)`,
+    data.blog && `[Blog](<${data.blog}>)`,
   ].filter(Boolean);
 
   const facts = [
     `- Level: ${data.level}`,
-    data.affiliation && `- Affiliation: ${data.affiliation}`,
+    data.affiliation && `- Affiliation: ${plain(data.affiliation)}`,
     data.countries?.length && `- Countries of heritage: ${data.countries.join(", ")}`,
-    data.location && `- Based in: ${data.location}`,
+    data.location && `- Based in: ${plain(data.location)}`,
     data.openTo?.length && `- Open to: ${data.openTo.join(", ")}`,
     `- Member since: ${data.added}`,
     `- Links: ${links.join(", ")}`,
@@ -93,7 +96,7 @@ const memberSection = ({ slug, data, content }: MemberFile) => {
 
   const bio = bioMarkdown(content);
 
-  return [`## ${data.name}`, "", ...facts, "", ...(bio ? [bio, ""] : [])];
+  return [`## ${plain(data.name)}`, "", ...facts, "", ...(bio ? [bio, ""] : [])];
 };
 
 /**

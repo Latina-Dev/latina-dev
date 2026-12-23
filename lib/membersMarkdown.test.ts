@@ -60,6 +60,21 @@ describe("membersMarkdown", () => {
   });
 });
 
+describe("membersMarkdown escaping", () => {
+  it("keeps URLs with parentheses whole and escapes Markdown in plain fields", () => {
+    const markdown = membersMarkdown([
+      member("ana-example", {
+        name: "Ana *Example*",
+        affiliation: "Lead [Platform]",
+        website: "https://en.wikipedia.org/wiki/Ana_(engineer)",
+      }),
+    ]);
+    assert.ok(markdown.includes("## Ana \\*Example\\*\n"));
+    assert.ok(markdown.includes("- Affiliation: Lead \\[Platform\\]"));
+    assert.ok(markdown.includes("[Website](<https://en.wikipedia.org/wiki/Ana_(engineer)>)"));
+  });
+});
+
 describe("bioMarkdown", () => {
   it("turns indented ATX and Setext headings into bold text", () => {
     assert.equal(bioMarkdown("   ### Talks ###\n\nMany."), "**Talks**\n\nMany.");
