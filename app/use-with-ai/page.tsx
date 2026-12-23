@@ -160,13 +160,13 @@ export default function UseWithAiPage() {
             <p>
               Cursor: add this to <code>.cursor/mcp.json</code>.
             </p>
-            <pre className={styles.code}>
+            <pre className={styles.code} tabIndex={0} role="region" aria-label="Cursor settings">
               <code>{cursorConfig}</code>
             </pre>
             <p>
               VS Code: add this to <code>.vscode/mcp.json</code>.
             </p>
-            <pre className={styles.code}>
+            <pre className={styles.code} tabIndex={0} role="region" aria-label="VS Code settings">
               <code>{vscodeConfig}</code>
             </pre>
           </section>

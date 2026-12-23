@@ -77,6 +77,11 @@
   overflow-x: auto;
 }
 
+.code:focus-visible {
+  outline: 3px solid var(--text-brand);
+  outline-offset: 2px;
+}
+
 .body .more {
   margin-top: 56px;
   padding-top: 24px;

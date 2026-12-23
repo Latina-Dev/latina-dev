@@ -54,7 +54,20 @@ test("use with AI page copies the MCP address", async ({ page, context, browserN
   test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/use-with-ai");
-  await page.getByRole("button", { name: "Copy MCP server address" }).click();
-  await expect(page.getByRole("button", { name: "Copied MCP server address" })).toBeVisible();
+  // Retry the click: a click that lands before React hydrates the button does nothing
+  await expect(async () => {
+    await page.getByRole("button", { name: /Cop(y|ied) MCP server address/ }).click();
+    await expect(page.getByRole("button", { name: "Copied MCP server address" })).toBeVisible({
+      timeout: 1000,
+    });
+  }).toPass();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("https://latina.dev/mcp");
+});
+
+test("use with AI page has no serious accessibility issues on a phone", async ({ page }) => {
+  // The code samples scroll sideways only at phone widths
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/use-with-ai");
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });
