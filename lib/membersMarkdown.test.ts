@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { readMemberFiles } from "@/lib/getMembers";
 import { MemberFrontmatter } from "@/lib/memberSchema";
-import { bioMarkdown, membersMarkdown } from "@/lib/membersMarkdown";
+import { bioMarkdown, membersMarkdown, plain } from "@/lib/membersMarkdown";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 const member = (slug: string, data: Partial<MemberFrontmatter>, content = "") => ({
@@ -23,7 +23,7 @@ describe("membersMarkdown", () => {
     const files = readMemberFiles();
     const markdown = membersMarkdown(files);
     for (const { slug, data } of files) {
-      assert.ok(markdown.includes(`## ${data.name}\n`), `missing ${data.name}`);
+      assert.ok(markdown.includes(`## ${plain(data.name)}\n`), `missing ${data.name}`);
       assert.ok(markdown.includes(`(https://latina.dev/members/${slug})`), `missing ${slug}`);
     }
     assert.match(markdown, new RegExp(`^# .+\\n\\n${files.length} members \\(`));

@@ -71,12 +71,12 @@ export const bioMarkdown = (content: string) => {
 };
 
 /** Escapes Markdown punctuation in plain-text fields such as names */
-const plain = (value: string) => value.replace(/[\\`*_[\]<>#|]/g, "\\$&");
+export const plain = (value: string) => value.replace(/[\\`*_[\]<>#|]/g, "\\$&");
 
 const memberSection = ({ slug, data, content }: MemberFile) => {
   const links = [
     `[Profile](${siteUrl}${membersPath}/${slug})`,
-    `[LinkedIn](https://www.linkedin.com/in/${data.linkedin})`,
+    `[LinkedIn](https://www.linkedin.com/in/${encodeURIComponent(data.linkedin)})`,
     data.github && `[GitHub](https://github.com/${data.github})`,
     data.twitter && `[X](https://x.com/${data.twitter})`,
     data.bluesky && `[Bluesky](https://bsky.app/profile/${data.bluesky})`,
