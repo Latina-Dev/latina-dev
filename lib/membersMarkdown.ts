@@ -10,9 +10,65 @@ export const membersFeedPath = "/members.md";
 
 type MemberFile = ReturnType<typeof readMemberFiles>[number];
 
-// Bios are Markdown already. Their headings would break this file's outline, so they become bold text.
-const bioMarkdown = (content: string) =>
-  content.trim().replace(/^#{1,6}\s+(.+)$/gm, (_, heading: string) => `**${heading.trim()}**`);
+const atxHeading = /^ {0,3}#{1,6}(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/;
+const setextUnderline = /^ {0,3}(?:=+|-+)[ \t]*$/;
+const fence = /^ {0,3}(`{3,}|~{3,})/;
+
+const bold = (heading: string) => (heading.trim() ? `**${heading.trim()}**` : "");
+
+/**
+ * Bios are Markdown already. Their headings would break this file's outline, so they become bold text.
+ * Covers ATX headings with up to three leading spaces and Setext headings, and leaves code fences alone.
+ */
+export const bioMarkdown = (content: string) => {
+  const lines = content.trim().split("\n");
+  const out: string[] = [];
+  let openFence: string | null = null;
+
+  for (const line of lines) {
+    const fenceMatch = line.match(fence);
+    if (openFence) {
+      if (
+        fenceMatch &&
+        fenceMatch[1][0] === openFence[0] &&
+        fenceMatch[1].length >= openFence.length
+      ) {
+        openFence = null;
+      }
+      out.push(line);
+      continue;
+    }
+    if (fenceMatch) {
+      openFence = fenceMatch[1];
+      out.push(line);
+      continue;
+    }
+
+    const atx = line.match(atxHeading);
+    if (atx) {
+      out.push(bold(atx[1] ?? ""));
+      continue;
+    }
+
+    // A Setext underline turns the paragraph line above it into a heading
+    const previous = out[out.length - 1];
+    if (
+      setextUnderline.test(line) &&
+      previous !== undefined &&
+      previous.trim() !== "" &&
+      !/^\*\*.*\*\*$/.test(previous) &&
+      !/^ {0,3}([-*+]|\d+[.)])\s/.test(previous) &&
+      !/^ {0,3}>/.test(previous)
+    ) {
+      out[out.length - 1] = bold(previous);
+      continue;
+    }
+
+    out.push(line);
+  }
+
+  return out.join("\n");
+};
 
 const memberSection = ({ slug, data, content }: MemberFile) => {
   const links = [

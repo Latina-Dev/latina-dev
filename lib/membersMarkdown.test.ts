@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { readMemberFiles } from "@/lib/getMembers";
 import { MemberFrontmatter } from "@/lib/memberSchema";
-import { membersMarkdown } from "@/lib/membersMarkdown";
+import { bioMarkdown, membersMarkdown } from "@/lib/membersMarkdown";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 const member = (slug: string, data: Partial<MemberFrontmatter>, content = "") => ({
@@ -57,6 +57,21 @@ describe("membersMarkdown", () => {
     const bea = markdown.slice(markdown.indexOf("## Bea Example"));
     assert.ok(!bea.includes("Affiliation"));
     assert.ok(!bea.includes("GitHub"));
+  });
+});
+
+describe("bioMarkdown", () => {
+  it("turns indented ATX and Setext headings into bold text", () => {
+    assert.equal(bioMarkdown("   ### Talks ###\n\nMany."), "**Talks**\n\nMany.");
+    assert.equal(bioMarkdown("Intro\n\nTalks\n-----\n\nMany."), "Intro\n\n**Talks**\n\nMany.");
+    assert.equal(bioMarkdown("Projects\n===\nOne."), "**Projects**\nOne.");
+  });
+
+  it("keeps thematic breaks, list items and code fences as they are", () => {
+    assert.equal(bioMarkdown("One.\n\n---\n\nTwo."), "One.\n\n---\n\nTwo.");
+    assert.equal(bioMarkdown("- item\n---"), "- item\n---");
+    const code = "```sh\n# not a heading\nTitle\n---\n```";
+    assert.equal(bioMarkdown(code), code);
   });
 });
 
