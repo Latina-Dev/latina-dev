@@ -1,14 +1,21 @@
 import { mkdirSync, writeFileSync } from "fs";
 
 import { readMemberFiles } from "@/lib/getMembers";
-import { directoryStats, scorecardIssue, scorecardTitle, totalClicks } from "@/lib/goals";
+import {
+  directoryStats,
+  isGoalMonth,
+  scorecardIssue,
+  scorecardTitle,
+  totalClicks,
+} from "@/lib/goals";
 import { isMonth, previousMonth } from "@/lib/monthlyPost";
 import { aggregateQuery } from "@/lib/referralReport";
 
 // Writes goals-scorecard/title.txt and issue.md: progress on the yearly goals at the end of a month
 // (YYYY-MM, default: last month). Member numbers come from data/members. Clicks come from Vercel Web
 // Analytics when VERCEL_TOKEN, VERCEL_TEAM_ID and VERCEL_PROJECT_ID are set; otherwise the
-// scorecard says why they're missing. Set RUN_URL to link the run.
+// scorecard says why they're missing. Writes nothing for a month outside the goals year. Set
+// RUN_URL to link the run.
 
 const outDir = "goals-scorecard";
 
@@ -25,6 +32,10 @@ const fetchClicks = async (month: string): Promise<number | { missing: string }>
   if (response.status === 404) {
     return { missing: "Turn on Web Analytics for the latina-dev Vercel project" };
   }
+  // A bad or under-scoped token should fail the run, not hide in the table
+  if (response.status === 401 || response.status === 403) {
+    throw new Error(`Web Analytics API answered ${response.status}: check the VERCEL_TOKEN secret`);
+  }
   if (!response.ok) {
     return { missing: `Web Analytics API answered ${response.status}` };
   }
@@ -34,6 +45,11 @@ const fetchClicks = async (month: string): Promise<number | { missing: string }>
 const main = async () => {
   const month = process.argv[2] || previousMonth();
   if (!isMonth(month)) throw new Error(`month must be YYYY-MM, got "${month}"`);
+  // The January run reports December of the year before, which the goals don't cover
+  if (!isGoalMonth(month)) {
+    console.log(`${month} is outside the goals year, so no scorecard`);
+    return;
+  }
 
   const directory = directoryStats(
     readMemberFiles().map(({ data }) => data),

@@ -5,6 +5,7 @@ import {
   directoryStats,
   goals,
   isCompleteProfile,
+  isGoalMonth,
   scorecardIssue,
   scorecardTitle,
   totalClicks,
@@ -80,10 +81,19 @@ describe("scorecardIssue", () => {
 
   it("shows measured numbers with progress", () => {
     const body = scorecardIssue({ month: "2027-03", directory, referralClicks: 50 });
-    assert.match(body, /\| Members in the directory \| 63 \| 1 \| 150 \| 1% \|/);
+    assert.match(body, /\| Members in the directory \| 63 \| 1 \| 150 \| 0% \|/);
     assert.match(body, /\| Clicks to listed organizations last month \|  \| 50 \| 200 \| 25% \|/);
     assert.match(body, /25% of the year has gone by/);
     assert.match(body, /\$1,000/);
+  });
+
+  it("counts progress from the start of the year", () => {
+    const grown = directoryStats(
+      Array.from({ length: 106 }, () => member()),
+      "2027-06"
+    );
+    const body = scorecardIssue({ month: "2027-06", directory: grown, referralClicks: 0 });
+    assert.match(body, /\| Members in the directory \| 63 \| 106 \| 150 \| 49% \|/);
   });
 
   it("says why clicks are missing", () => {
@@ -99,6 +109,18 @@ describe("scorecardIssue", () => {
     const body = scorecardIssue({ month: "2027-03", directory, referralClicks: 0 });
     assert.match(body, /- \[ \] LinkedIn Page followers/);
     assert.match(body, /- \[ \] Funding raised/);
+  });
+});
+
+describe("isGoalMonth", () => {
+  it("is only true in the goals year", () => {
+    assert.equal(isGoalMonth("2027-01"), true);
+    assert.equal(isGoalMonth("2026-12"), false);
+  });
+
+  it("stops a scorecard for another year", () => {
+    const directory = directoryStats([], "2026-12");
+    assert.throws(() => scorecardIssue({ month: "2026-12", directory, referralClicks: 0 }));
   });
 });
 

@@ -45,8 +45,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           npx tsx scripts/goals-scorecard.ts "$MONTH"
-          cat goals-scorecard/issue.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f goals-scorecard/issue.md ]; then cat goals-scorecard/issue.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Open the issue
+        if: hashFiles('goals-scorecard/issue.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

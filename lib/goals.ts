@@ -21,6 +21,9 @@ export interface Goal {
 
 const goalYear = 2027;
 
+/** Whether `month` (YYYY-MM) falls in the year the goals are for */
+export const isGoalMonth = (month: string) => month.startsWith(`${goalYear}-`);
+
 export const goals: Goal[] = [
   {
     id: "members",
@@ -105,9 +108,12 @@ export const totalClicks = (body: unknown) => {
   return data.reduce((sum: number, row: { count?: unknown }) => sum + (Number(row.count) || 0), 0);
 };
 
-/** Share of the way from 0 to the target, as a whole percent capped at 100 */
-const progress = (value: number, target: number) =>
-  Math.min(100, Math.round((value / target) * 100));
+/** Share of the way from the starting value (0 when unknown) to the target, as a whole percent from 0 to 100 */
+const progress = (value: number, goal: Goal) => {
+  const start = goal.baseline ?? 0;
+  const share = Math.round(((value - start) / (goal.target - start)) * 100);
+  return Math.max(0, Math.min(100, share));
+};
 
 /** Share of the year gone by the end of `month`, so progress can be compared with the calendar */
 export const yearElapsed = (month: string) => Math.round((Number(month.slice(5, 7)) / 12) * 100);
@@ -133,6 +139,8 @@ export const scorecardTitle = (month: string) => {
 };
 
 export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: ScorecardInput) => {
+  if (!isGoalMonth(month))
+    throw new Error(`${month} is outside ${goalYear}, the year the goals are for`);
   const automatic: Record<string, number | { missing: string }> = {
     members: directory.members,
     completeProfiles: directory.completeProfiles,
@@ -151,7 +159,7 @@ export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: Sco
       return `| ${goal.label} | ${start} | not measured | ${target} | | ${value.missing} |`;
     }
     const now = formatValue(value, goal);
-    const done = progress(value, goal.target);
+    const done = progress(value, goal);
     return `| ${goal.label} | ${start} | ${now} | ${target} | ${done}% | ${goal.measure} |`;
   });
 
