@@ -21,13 +21,13 @@ const useWithAiPath = "/use-with-ai";
 export const metadata: Metadata = pageMetadata({
   title: "Use Latina Dev with your AI assistant",
   description:
-    "Connect Claude, ChatGPT, Claude Code, Cursor (now Grok Build) or VS Code to Latina Dev, then ask it to find Latina software engineers, communities, scholarships and company ERGs.",
+    "Connect Claude, ChatGPT, Claude Code, Cursor or VS Code to Latina Dev, then ask it to find Latina software engineers, communities, scholarships and company ERGs.",
   path: useWithAiPath,
 });
 
 const mcpUrl = `${siteUrl}/mcp`;
 
-// Setup steps change often, so the page says when they were last reviewed against the vendor guides
+// Setup steps change often, so the page says when they were last updated from the vendor guides
 const checked = "2026-12-23";
 const checkedLabel = new Date(checked).toLocaleDateString("en-US", {
   dateStyle: "long",
@@ -108,7 +108,7 @@ export default function UseWithAiPage() {
             <p>
               This is the Latina Dev <abbr title="Model Context Protocol">MCP</abbr> server. It is
               free, needs no sign-in or API key, and only shares what is already public on
-              latina.dev. Steps last reviewed <time dateTime={checked}>{checkedLabel}</time>.
+              latina.dev. Steps last updated <time dateTime={checked}>{checkedLabel}</time>.
             </p>
           </section>
 
@@ -199,12 +199,12 @@ export default function UseWithAiPage() {
               label="Claude Code command"
             />
             <PlatformHeading id="cursor" level={3} icon={<FontAwesomeIcon icon={faLaptopCode} />}>
-              Cursor (now Grok Build)
+              Cursor
             </PlatformHeading>
             <p>
               Add this to <code>.cursor/mcp.json</code> in your project, or{" "}
-              <code>~/.cursor/mcp.json</code> for every project. The file kept its name after the
-              rename.
+              <code>~/.cursor/mcp.json</code> for every project. Cursor announced a rename to Grok
+              Build; the file names stay the same.
             </p>
             <pre className={styles.code} tabIndex={0} role="region" aria-label="Cursor settings">
               <code>{cursorConfig}</code>

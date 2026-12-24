@@ -2,7 +2,7 @@
 title: "MCP Server"
 ---
 
-Latina Dev runs a public, read-only [Model Context Protocol](https://modelcontextprotocol.io) server at **`https://latina.dev/mcp`**. It lets AI assistants like Claude, ChatGPT, Cursor (now Grok Build) and VS Code search the directory of Latina software engineers and the resources on [latina.dev/resources](https://latina.dev/resources), then link people to the right profile or community.
+Latina Dev runs a public, read-only [Model Context Protocol](https://modelcontextprotocol.io) server at **`https://latina.dev/mcp`**. It lets AI assistants like Claude, ChatGPT, Cursor and VS Code search the directory of Latina software engineers and the resources on [latina.dev/resources](https://latina.dev/resources), then link people to the right profile or community.
 
 No sign-in or API key is needed. It only returns what is already public on latina.dev.
 
@@ -35,7 +35,7 @@ claude mcp add --transport http latina-dev https://latina.dev/mcp
 
 **ChatGPT (web):** go to Plugins → + → Add custom MCP server, paste `https://latina.dev/mcp`, choose No authentication, accept the warning, select Create as a plugin and install it. In a chat, type `@` and pick Latina Dev. These menu names follow [OpenAI's guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) and may differ on your plan.
 
-**Cursor, now Grok Build** (`.cursor/mcp.json`, unchanged by the rename):
+**Cursor** (`.cursor/mcp.json`; Cursor announced a rename to Grok Build and the file name is unchanged):
 
 ```json
 {
