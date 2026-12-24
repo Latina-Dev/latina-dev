@@ -21,7 +21,7 @@ const useWithAiPath = "/use-with-ai";
 export const metadata: Metadata = pageMetadata({
   title: "Use Latina Dev with your AI assistant",
   description:
-    "Connect Claude, ChatGPT, Claude Code, Grok Build (formerly Cursor) or VS Code to Latina Dev, then ask it to find Latina software engineers, communities, scholarships and company ERGs.",
+    "Connect Claude, ChatGPT, Claude Code, Cursor (now Grok Build) or VS Code to Latina Dev, then ask it to find Latina software engineers, communities, scholarships and company ERGs.",
   path: useWithAiPath,
 });
 
@@ -198,22 +198,15 @@ export default function UseWithAiPage() {
               value={`claude mcp add --transport http latina-dev ${mcpUrl}`}
               label="Claude Code command"
             />
-            <PlatformHeading
-              id="grok-build"
-              level={3}
-              icon={<FontAwesomeIcon icon={faLaptopCode} />}>
-              Grok Build (formerly Cursor)
+            <PlatformHeading id="cursor" level={3} icon={<FontAwesomeIcon icon={faLaptopCode} />}>
+              Cursor (now Grok Build)
             </PlatformHeading>
             <p>
               Add this to <code>.cursor/mcp.json</code> in your project, or{" "}
               <code>~/.cursor/mcp.json</code> for every project. The file kept its name after the
               rename.
             </p>
-            <pre
-              className={styles.code}
-              tabIndex={0}
-              role="region"
-              aria-label="Grok Build settings">
+            <pre className={styles.code} tabIndex={0} role="region" aria-label="Cursor settings">
               <code>{cursorConfig}</code>
             </pre>
             <PlatformHeading id="vs-code" level={3} icon={<FontAwesomeIcon icon={faCode} />}>
