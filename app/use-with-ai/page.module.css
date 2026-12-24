@@ -18,6 +18,30 @@
   margin-bottom: 0.5em;
 }
 
+.body h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  margin: 1.6em 0 0.25em;
+}
+
+.platform {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.platformIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+  color: var(--text-brand);
+  font-size: 20px;
+}
+
 .body p,
 .body ol,
 .body ul {

@@ -1,4 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
+
+import { faCode, faComments, faLaptopCode } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import CopyField from "@/components/CopyField/CopyField";
 import JsonLd from "@/components/JsonLd/JsonLd";
@@ -17,7 +21,7 @@ const useWithAiPath = "/use-with-ai";
 export const metadata: Metadata = pageMetadata({
   title: "Use Latina Dev with your AI assistant",
   description:
-    "Connect Claude, ChatGPT, Claude Code, Cursor or VS Code to Latina Dev, then ask it to find Latina software engineers, communities, scholarships and company ERGs.",
+    "Connect Claude, ChatGPT, Claude Code, Grok Build (formerly Cursor) or VS Code to Latina Dev, then ask it to find Latina software engineers, communities, scholarships and company ERGs.",
   path: useWithAiPath,
 });
 
@@ -51,6 +55,32 @@ const vscodeConfig = `{
   }
 }`;
 
+// Logos only where the company's brand rules allow them in setup steps. OpenAI asks for words,
+// not logos, for ChatGPT plugins, so ChatGPT and the editors get a plain icon instead.
+const claudeLogo = <Image src="/img/ai/claude.svg" alt="" width={28} height={28} />;
+
+function PlatformHeading({
+  id,
+  icon,
+  level = 2,
+  children,
+}: {
+  id: string;
+  icon: React.ReactNode;
+  level?: 2 | 3;
+  children: React.ReactNode;
+}) {
+  const Tag = level === 2 ? "h2" : "h3";
+  return (
+    <Tag id={id} className={styles.platform}>
+      <span className={styles.platformIcon} aria-hidden="true">
+        {icon}
+      </span>
+      {children}
+    </Tag>
+  );
+}
+
 export default function UseWithAiPage() {
   return (
     <>
@@ -83,7 +113,9 @@ export default function UseWithAiPage() {
           </section>
 
           <section aria-labelledby="claude">
-            <h2 id="claude">Claude</h2>
+            <PlatformHeading id="claude" icon={claudeLogo}>
+              Claude
+            </PlatformHeading>
             <p>
               On claude.ai or the Claude desktop app. Every plan can add custom connectors; the Free
               plan allows one.
@@ -121,7 +153,9 @@ export default function UseWithAiPage() {
           </section>
 
           <section aria-labelledby="chatgpt">
-            <h2 id="chatgpt">ChatGPT</h2>
+            <PlatformHeading id="chatgpt" icon={<FontAwesomeIcon icon={faComments} />}>
+              ChatGPT
+            </PlatformHeading>
             <p>
               On chatgpt.com in a browser. OpenAI offers custom MCP servers on Business, Enterprise
               and Edu, where an admin or owner may need to add it. On other plans, use the{" "}
@@ -155,20 +189,38 @@ export default function UseWithAiPage() {
           </section>
 
           <section aria-labelledby="code">
-            <h2 id="code">Claude Code, Cursor and VS Code</h2>
-            <p>Claude Code: run this in a terminal.</p>
+            <h2 id="code">Code editors and terminals</h2>
+            <PlatformHeading id="claude-code" level={3} icon={claudeLogo}>
+              Claude Code
+            </PlatformHeading>
+            <p>Run this in a terminal.</p>
             <CopyField
               value={`claude mcp add --transport http latina-dev ${mcpUrl}`}
               label="Claude Code command"
             />
+            <PlatformHeading
+              id="grok-build"
+              level={3}
+              icon={<FontAwesomeIcon icon={faLaptopCode} />}>
+              Grok Build (formerly Cursor)
+            </PlatformHeading>
             <p>
-              Cursor: add this to <code>.cursor/mcp.json</code>.
+              Add this to <code>.cursor/mcp.json</code> in your project, or{" "}
+              <code>~/.cursor/mcp.json</code> for every project. The file kept its name after the
+              rename.
             </p>
-            <pre className={styles.code} tabIndex={0} role="region" aria-label="Cursor settings">
+            <pre
+              className={styles.code}
+              tabIndex={0}
+              role="region"
+              aria-label="Grok Build settings">
               <code>{cursorConfig}</code>
             </pre>
+            <PlatformHeading id="vs-code" level={3} icon={<FontAwesomeIcon icon={faCode} />}>
+              VS Code
+            </PlatformHeading>
             <p>
-              VS Code: add this to <code>.vscode/mcp.json</code>.
+              Add this to <code>.vscode/mcp.json</code>.
             </p>
             <pre className={styles.code} tabIndex={0} role="region" aria-label="VS Code settings">
               <code>{vscodeConfig}</code>
