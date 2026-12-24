@@ -26,7 +26,9 @@ const complete = { affiliation: "Acme", location: "Austin, TX", openTo: ["Mentor
 describe("goals", () => {
   it("have unique ids and targets above their starting values", () => {
     assert.equal(new Set(goals.map((goal) => goal.id)).size, goals.length);
-    goals.forEach((goal) => assert.ok(goal.target > (goal.baseline ?? 0), goal.id));
+    goals
+      .filter((goal) => goal.target !== undefined)
+      .forEach((goal) => assert.ok(goal.target! > (goal.baseline ?? 0), goal.id));
   });
 });
 
@@ -82,7 +84,10 @@ describe("scorecardIssue", () => {
   it("shows measured numbers with progress", () => {
     const body = scorecardIssue({ month: "2027-03", directory, referralClicks: 50 });
     assert.match(body, /\| Members in the directory \| 63 \| 1 \| 150 \| 0% \|/);
-    assert.match(body, /\| Clicks to listed organizations last month \|  \| 50 \| 200 \| 25% \|/);
+    assert.match(
+      body,
+      /\| Clicks to listed organizations last month \|  \| 50 \| _not set yet_ \|  \|/
+    );
     assert.match(body, /25% of the year has gone by/);
     assert.match(body, /\$1,000/);
   });
@@ -102,7 +107,7 @@ describe("scorecardIssue", () => {
       directory,
       referralClicks: { missing: "Add the VERCEL_TOKEN repository secret" },
     });
-    assert.match(body, /not measured \| 200 \| \| Add the VERCEL_TOKEN/);
+    assert.match(body, /not measured \| _not set yet_ \| \| Add the VERCEL_TOKEN/);
   });
 
   it("lists the numbers to add by hand", () => {

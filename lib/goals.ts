@@ -10,7 +10,8 @@ type GoalSource = "directory" | "analytics" | "manual";
 export interface Goal {
   id: string;
   label: string;
-  target: number;
+  /** Left out until there is enough data to set one */
+  target?: number;
   /** Where the number comes from, and what counts */
   measure: string;
   source: GoalSource;
@@ -61,7 +62,7 @@ export const goals: Goal[] = [
   {
     id: "referralClicks",
     label: "Clicks to listed organizations last month",
-    target: 200,
+    // Clicks have never been measured. Set this from January and February 2027 data.
     measure: "Outbound click events in Vercel Web Analytics",
     source: "analytics",
   },
@@ -114,9 +115,10 @@ export const totalClicks = (body: unknown) => {
 
 /** Share of the way from the starting value (0 when unknown) to the target, as a whole percent from 0 to 100 */
 const progress = (value: number, goal: Goal) => {
+  if (goal.target === undefined) return "";
   const start = goal.baseline ?? 0;
   const share = Math.round(((value - start) / (goal.target - start)) * 100);
-  return Math.max(0, Math.min(100, share));
+  return `${Math.max(0, Math.min(100, share))}%`;
 };
 
 /** Share of the year gone by the end of `month`, so progress can be compared with the calendar */
@@ -148,7 +150,7 @@ export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: Sco
 
   const rows = goals.map((goal) => {
     const start = goal.baseline === undefined ? "" : formatValue(goal.baseline, goal);
-    const target = formatValue(goal.target, goal);
+    const target = goal.target === undefined ? "_not set yet_" : formatValue(goal.target, goal);
     if (goal.source === "manual") {
       return `| ${goal.label} | ${start} | _add below_ | ${target} | | ${goal.measure} |`;
     }
@@ -158,7 +160,7 @@ export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: Sco
     }
     const now = formatValue(value, goal);
     const done = progress(value, goal);
-    return `| ${goal.label} | ${start} | ${now} | ${target} | ${done}% | ${goal.measure} |`;
+    return `| ${goal.label} | ${start} | ${now} | ${target} | ${done} | ${goal.measure} |`;
   });
 
   const manual = goals.filter((goal) => goal.source === "manual");
