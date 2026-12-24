@@ -238,8 +238,8 @@ export default function UseWithAiPage() {
               label="starter prompt"
             />
             <p>
-              For a whole list in one file, link <a href="/resources.md">resources.md</a>,{" "}
-              <a href="/ergs.md">ergs.md</a> or <a href="/members.json">members.json</a>.
+              For a whole list in one file, link <a href="/members.md">members.md</a>,{" "}
+              <a href="/resources.md">resources.md</a> or <a href="/ergs.md">ergs.md</a>.
             </p>
           </section>
 
