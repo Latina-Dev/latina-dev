@@ -19,6 +19,8 @@ export default function CopyField({ value, label }: Props) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
+    // Clear first so a second copy within the timeout is announced again
+    setStatus("idle");
     try {
       await navigator.clipboard.writeText(value);
       setStatus("copied");

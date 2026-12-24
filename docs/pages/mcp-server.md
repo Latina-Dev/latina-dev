@@ -33,7 +33,7 @@ There is a step-by-step version of this section for non-developers at [latina.de
 claude mcp add --transport http latina-dev https://latina.dev/mcp
 ```
 
-**ChatGPT (web):** go to Plugins → + → Add custom MCP server, paste `https://latina.dev/mcp`, choose No authentication, accept the warning, select Create as a plugin and install it. In a chat, type `@` and pick Latina Dev.
+**ChatGPT (web):** go to Plugins → + → Add custom MCP server, paste `https://latina.dev/mcp`, choose No authentication, accept the warning, select Create as a plugin and install it. In a chat, type `@` and pick Latina Dev. These menu names follow [OpenAI's guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) and may differ on your plan.
 
 **Grok Build, formerly Cursor** (`.cursor/mcp.json`, unchanged by the rename):
 
