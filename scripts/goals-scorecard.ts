@@ -31,7 +31,9 @@ const fetchClicks = async (month: string): Promise<number | { missing: string }>
     { headers: { Authorization: `Bearer ${VERCEL_TOKEN}` }, signal: AbortSignal.timeout(30_000) }
   );
   if (response.status === 404) {
-    return { missing: "Turn on Web Analytics for the latina-dev Vercel project" };
+    return {
+      missing: "Web Analytics answered 404: turn it on for latina-dev, or check the project IDs",
+    };
   }
   // A bad or under-scoped token should fail the run, not hide in the table
   if (response.status === 401 || response.status === 403) {
