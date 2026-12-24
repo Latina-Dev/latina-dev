@@ -1,5 +1,5 @@
 import { MemberFrontmatter } from "@/lib/memberSchema";
-import { monthBounds } from "@/lib/monthlyPost";
+import { monthBounds, monthLabel } from "@/lib/monthlyPost";
 
 // Latina Dev's yearly goals and the monthly scorecard that tracks them. Kept free of network and
 // file access so it can be tested; scripts/goals-scorecard.ts gathers the numbers and writes the
@@ -132,13 +132,6 @@ export interface ScorecardInput {
   referralClicks: number | { missing: string };
   runUrl?: string;
 }
-
-const monthLabel = (month: string) =>
-  monthBounds(month).start.toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 
 export const scorecardTitle = (month: string) =>
   `${goalYear} goals scorecard, ${monthLabel(month)}`;

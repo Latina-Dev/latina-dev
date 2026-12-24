@@ -60,7 +60,8 @@ export const monthBounds = (month: string) => {
   return { start: new Date(Date.UTC(year, m - 1, 1)), end: new Date(Date.UTC(year, m, 1)) };
 };
 
-const monthLabel = (month: string) =>
+/** A month as "March 2027" */
+export const monthLabel = (month: string) =>
   monthBounds(month).start.toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
