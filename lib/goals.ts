@@ -38,7 +38,8 @@ export const goals: Goal[] = [
     label: "Complete profiles",
     target: 75,
     baseline: 1,
-    measure: "Profiles with a company or school, a location and at least one open-to option",
+    measure:
+      "Profiles with an affiliation (role and company or school), a location and at least one open-to option",
     source: "directory",
   },
   {

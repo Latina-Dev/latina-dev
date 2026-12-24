@@ -25,9 +25,10 @@ const fetchClicks = async (month: string): Promise<number | { missing: string }>
     return { missing: "Add the VERCEL_TOKEN repository secret" };
   }
   const query = aggregateQuery(month, VERCEL_TEAM_ID, VERCEL_PROJECT_ID);
+  // Network errors and timeouts fail the run, like a bad token
   const response = await fetch(
     `https://api.vercel.com/v1/query/web-analytics/events/aggregate?${query}`,
-    { headers: { Authorization: `Bearer ${VERCEL_TOKEN}` } }
+    { headers: { Authorization: `Bearer ${VERCEL_TOKEN}` }, signal: AbortSignal.timeout(30_000) }
   );
   if (response.status === 404) {
     return { missing: "Turn on Web Analytics for the latina-dev Vercel project" };

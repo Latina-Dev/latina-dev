@@ -54,7 +54,7 @@ jobs:
           gh label create goals --color 9e0001 --description "Monthly progress on the year's goals" --force
           title="$(cat goals-scorecard/title.txt)"
           # A re-run for the same month shouldn't open a second issue
-          if gh issue list --label goals --state all --search "\"$title\" in:title" --json title --jq '.[].title' | grep -Fxq "$title"; then
+          if gh issue list --label goals --state all --search "\"$title\" in:title" --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
             echo "A scorecard for this month already exists" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
