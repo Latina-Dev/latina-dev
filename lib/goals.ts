@@ -114,8 +114,9 @@ export const totalClicks = (body: unknown) => {
 
 /** Share of the way from the starting value (0 when unknown) to the target, as a whole percent from 0 to 100 */
 const progress = (value: number, goal: Goal) => {
-  if (goal.target === undefined) return "";
   const start = goal.baseline ?? 0;
+  // No target, or one that isn't above the start, has no meaningful share
+  if (goal.target === undefined || goal.target <= start) return "";
   const share = Math.round(((value - start) / (goal.target - start)) * 100);
   return `${Math.max(0, Math.min(100, share))}%`;
 };
