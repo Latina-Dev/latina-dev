@@ -52,4 +52,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh label create goals --color 9e0001 --description "Monthly progress on the year's goals" --force
-          gh issue create --title "$(cat goals-scorecard/title.txt)" --label goals --assignee FrancesCoronel --body-file goals-scorecard/issue.md
+          title="$(cat goals-scorecard/title.txt)"
+          # A re-run for the same month shouldn't open a second issue
+          if gh issue list --label goals --state all --search "\"$title\" in:title" --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "A scorecard for this month already exists" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh issue create --title "$title" --label goals --assignee FrancesCoronel --body-file goals-scorecard/issue.md
