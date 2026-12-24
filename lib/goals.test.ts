@@ -24,9 +24,9 @@ const member = (overrides: Partial<MemberFrontmatter> = {}): MemberFrontmatter =
 const complete = { affiliation: "Acme", location: "Austin, TX", openTo: ["Mentoring" as const] };
 
 describe("goals", () => {
-  it("have unique ids and positive targets", () => {
+  it("have unique ids and targets above their starting values", () => {
     assert.equal(new Set(goals.map((goal) => goal.id)).size, goals.length);
-    goals.forEach((goal) => assert.ok(goal.target > 0, goal.id));
+    goals.forEach((goal) => assert.ok(goal.target > (goal.baseline ?? 0), goal.id));
   });
 });
 
