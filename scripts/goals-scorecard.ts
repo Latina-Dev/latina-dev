@@ -39,8 +39,9 @@ const fetchClicks = async (month: string): Promise<number | { missing: string }>
   if (response.status === 401 || response.status === 403) {
     throw new Error(`Web Analytics API answered ${response.status}: check the VERCEL_TOKEN secret`);
   }
+  // Fail on anything else (429, 5xx) so a rerun can fill the number in before an issue exists
   if (!response.ok) {
-    return { missing: `Web Analytics API answered ${response.status}` };
+    throw new Error(`Web Analytics API answered ${response.status}`);
   }
   return totalClicks(await response.json());
 };

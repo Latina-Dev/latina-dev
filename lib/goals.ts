@@ -88,7 +88,7 @@ export const goals: Goal[] = [
 export const isCompleteProfile = (member: MemberFrontmatter) =>
   Boolean(member.affiliation && member.location && member.openTo?.length);
 
-/** Numbers that come from the member files, counted as of the end of `month` (YYYY-MM) */
+/** Numbers that come from the member files. Members are counted by `added` up to the end of `month` (YYYY-MM); profile fields are read as they are now */
 export const directoryStats = (members: MemberFrontmatter[], month: string) => {
   const end = monthBounds(month).end.toISOString().slice(0, 10);
   const current = members.filter((member) => member.added < end);
@@ -173,6 +173,8 @@ export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: Sco
     ...rows,
     "",
     `New profiles: ${directory.addedThisMonth} this month, ${directory.addedThisYear} this year.`,
+    "",
+    "Complete profiles and opt-ins are counted from the member files as they are on the day this runs, since edits keep the date a profile was added.",
     "",
     "### Numbers to add by hand",
     "",

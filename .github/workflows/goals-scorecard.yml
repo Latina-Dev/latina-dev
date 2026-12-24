@@ -17,6 +17,11 @@ on:
 permissions:
   contents: read
 
+# One run at a time, so two runs can't both pass the duplicate check and open the same issue
+concurrency:
+  group: goals-scorecard
+  cancel-in-progress: false
+
 jobs:
   scorecard:
     runs-on: ubuntu-latest
