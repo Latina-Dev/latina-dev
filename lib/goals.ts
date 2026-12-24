@@ -101,7 +101,10 @@ export const directoryStats = (members: MemberFrontmatter[], month: string) => {
   };
 };
 
-/** Total clicks in a Web Analytics aggregate response, whatever it was grouped by */
+/**
+ * Total clicks in a Web Analytics aggregate response, whatever it was grouped by. Unlike the
+ * referral report, it keeps the "Others" bucket and rows with no organization, so every click counts.
+ */
 export const totalClicks = (body: unknown) => {
   const data = (body as { data?: unknown })?.data;
   if (!Array.isArray(data)) throw new Error("Web Analytics response has no data array");
@@ -129,14 +132,15 @@ export interface ScorecardInput {
   runUrl?: string;
 }
 
-export const scorecardTitle = (month: string) => {
-  const label = monthBounds(month).start.toLocaleDateString("en-US", {
+const monthLabel = (month: string) =>
+  monthBounds(month).start.toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   });
-  return `${goalYear} goals scorecard, ${label}`;
-};
+
+export const scorecardTitle = (month: string) =>
+  `${goalYear} goals scorecard, ${monthLabel(month)}`;
 
 export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: ScorecardInput) => {
   if (!isGoalMonth(month))
@@ -167,7 +171,7 @@ export const scorecardIssue = ({ month, directory, referralClicks, runUrl }: Sco
   const elapsed = yearElapsed(month);
 
   return [
-    `Where Latina Dev stands on its ${goalYear} goals at the end of ${scorecardTitle(month).split(", ")[1]}. ${elapsed}% of the year has gone by.`,
+    `Where Latina Dev stands on its ${goalYear} goals at the end of ${monthLabel(month)}. ${elapsed}% of the year has gone by.`,
     "",
     `| Goal | Start of ${goalYear} | Now | Target | Progress | How it's measured |`,
     "| --- | --- | --- | --- | --- | --- |",
