@@ -52,3 +52,9 @@
   white-space: nowrap;
   border: 0;
 }
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

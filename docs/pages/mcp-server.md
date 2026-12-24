@@ -35,7 +35,7 @@ claude mcp add --transport http latina-dev https://latina.dev/mcp
 
 **ChatGPT (web):** go to Plugins → + → Add custom MCP server, paste `https://latina.dev/mcp`, choose No authentication, accept the warning, select Create as a plugin and install it. In a chat, type `@` and pick Latina Dev. These menu names follow [OpenAI's guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) and may differ on your plan.
 
-**Cursor** (`.cursor/mcp.json`; Cursor announced a rename to Grok Build and the file name is unchanged):
+**Cursor** (`.cursor/mcp.json`):
 
 ```json
 {

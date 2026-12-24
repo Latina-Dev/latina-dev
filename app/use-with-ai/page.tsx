@@ -203,8 +203,7 @@ export default function UseWithAiPage() {
             </PlatformHeading>
             <p>
               Add this to <code>.cursor/mcp.json</code> in your project, or{" "}
-              <code>~/.cursor/mcp.json</code> for every project. Cursor announced a rename to Grok
-              Build; the file names stay the same.
+              <code>~/.cursor/mcp.json</code> for every project.
             </p>
             <pre className={styles.code} tabIndex={0} role="region" aria-label="Cursor settings">
               <code>{cursorConfig}</code>

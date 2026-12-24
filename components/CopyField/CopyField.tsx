@@ -33,17 +33,20 @@ export default function CopyField({ value, label }: Props) {
   };
 
   return (
-    <div className={styles.field}>
-      <code className={styles.value}>{value}</code>
-      <button type="button" className={styles.button} onClick={copy}>
-        {/* The name stays "Copy …" so screen readers hear the result once, from the status below */}
-        <span aria-hidden="true">{buttonText[status]}</span>
-        <span className={styles.srOnly}>Copy {label}</span>
-      </button>
-      <span role="status" className={styles.srOnly}>
+    <div>
+      <div className={styles.field}>
+        <code className={styles.value}>{value}</code>
+        <button type="button" className={styles.button} onClick={copy}>
+          {/* The name stays "Copy …" so screen readers hear the result once, from the status below */}
+          <span aria-hidden="true">{buttonText[status]}</span>
+          <span className={styles.srOnly}>Copy {label}</span>
+        </button>
+      </div>
+      {/* Hidden unless the copy fails, when sighted users need the fallback too */}
+      <p role="status" className={status === "failed" ? styles.hint : styles.srOnly}>
         {status === "copied" && `${label} copied`}
         {status === "failed" && "Couldn't copy. Select the text and copy it instead."}
-      </span>
+      </p>
     </div>
   );
 }
