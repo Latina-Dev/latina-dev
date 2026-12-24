@@ -13,6 +13,7 @@ Pages with a Markdown version advertise it with `<link rel="alternate" type="tex
 - [Members data feed](https://latina.dev/members.json): the same directory as JSON, built from the site's data files
 - [About Latina Dev](https://latina.dev/#about): what the community is and who it is for
 - [MCP server](https://latina.dev/mcp): a public, read-only Model Context Protocol server (Streamable HTTP, no auth) with tools to search members, to search resources by keyword, category, type, career stage and audience, to search Latinx employee resource groups by company, and to search career questions members answered. Setup: https://docs.latina.dev/pages/mcp-server
+- [Use Latina Dev with your AI assistant](https://latina.dev/use-with-ai): step-by-step setup for Claude, ChatGPT, Claude Code, Cursor and VS Code, the MCP address to copy, a prompt for assistants without connectors, and example questions
 - [Add your profile](https://latina.dev/add-member): how a Latina software engineer can join the directory
 
 ## Resources

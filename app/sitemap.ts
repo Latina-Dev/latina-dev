@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/survey",
     "/add-member",
     "/privacy",
+    "/use-with-ai",
     "/built-with",
   ].map((path) => ({ url: `${siteUrl}${path}` }));
 
