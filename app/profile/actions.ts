@@ -2,6 +2,7 @@
 
 import { auth, signIn, signOut } from "@/auth";
 
+import { joinTermsField } from "@/lib/joinTerms";
 import { commitToBranch, openOrUpdatePull, RepoFile } from "@/lib/profiles/github";
 import {
   claimableSlug,
@@ -138,6 +139,16 @@ export async function submitProfile(
   const existingSlug = ownedSlug ?? claimSlug;
   const current = existingSlug ? readMemberProfile(existingSlug) : undefined;
   const values = readProfileForm(formData);
+  if (!existingSlug) {
+    // Joining means being featured on social and getting the newsletter, which new members agree to
+    if (formData.get(joinTermsField) !== "true") {
+      return {
+        status: "error",
+        message: "Please tick the box to agree to what joining Latina Dev means.",
+      };
+    }
+    values.featureMilestones = true;
+  }
   const today = new Date().toISOString().slice(0, 10);
 
   const profile = buildMemberProfile(values, current?.frontmatter, today);

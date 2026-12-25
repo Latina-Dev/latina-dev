@@ -4,6 +4,8 @@ import PageHero from "@/components/PageHero/PageHero";
 import styles from "@/components/ProfileForm/ProfileForm.module.css";
 import SignInButton from "@/components/ProfileForm/SignInButton";
 
+import { joinTerms } from "@/lib/joinTerms";
+
 const steps = [
   {
     title: "Sign in with LinkedIn",
@@ -23,7 +25,7 @@ export default function AddMemberPage() {
           <p>
             Sign in with LinkedIn and fill in your profile. Once an organizer approves it,
             you&apos;ll appear in the Latina Dev member directory and we&apos;ll invite you to our
-            Slack community.
+            Slack community. Here&apos;s what joining means before you start.
           </p>
         }
       />
@@ -39,10 +41,23 @@ export default function AddMemberPage() {
         </ol>
         <div className={styles.stack}>
           <div className={styles.panel}>
+            <h2>What joining means</h2>
+            <p>When an organizer approves your profile, you&apos;re:</p>
+            <ul className={styles.terms}>
+              {joinTerms.map((term) => (
+                <li key={term.title}>
+                  <strong>{term.title}.</strong> {term.body}
+                </li>
+              ))}
+            </ul>
+            <p>You agree to all of this when you send your profile.</p>
+          </div>
+          <div className={styles.panel}>
             <h2>Get started</h2>
             <p>
               We only support signing in with LinkedIn. We use your name, email and photo from
-              LinkedIn, never publish your email, and never post anything to your account.
+              LinkedIn, never publish your email, and never post anything to your account. Your
+              email is only for the newsletter and your Slack invite.
             </p>
             <SignInButton />
           </div>

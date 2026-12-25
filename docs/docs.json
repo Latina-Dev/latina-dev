@@ -34,7 +34,8 @@
           "pages/member-sign-in",
           "pages/adding-a-resource",
           "pages/adding-an-erg",
-          "pages/community-questions"
+          "pages/community-questions",
+          "pages/social-posts"
         ]
       },
       {
