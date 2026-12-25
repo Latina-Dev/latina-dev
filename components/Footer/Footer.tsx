@@ -10,6 +10,7 @@ const links = [
   { href: "https://www.linkedin.com/company/latina-dev/", label: "LinkedIn", external: true },
   { href: joinPath, label: joinLabel },
   { href: "/profile", label: "Edit your profile" },
+  { href: "/writing", label: "Member writing" },
   { href: "/use-with-ai", label: "Use with AI" },
   { href: "https://docs.latina.dev", label: "Contribute", external: true },
   {

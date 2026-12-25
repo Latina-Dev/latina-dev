@@ -36,7 +36,7 @@ describe("/mcp HTTP handling", () => {
       process.chdir(cwd);
     }
     const { tools } = await call("tools/list");
-    assert.equal(tools.length, 6);
+    assert.equal(tools.length, 7);
   });
 
   it("answers CORS preflight requests", () => {
@@ -82,8 +82,16 @@ describe("/mcp", () => {
       "search_members",
       "search_questions",
       "search_resources",
+      "search_writing",
     ]);
     for (const tool of tools) assert.equal(tool.annotations.readOnlyHint, true);
+  });
+
+  it("searches member writing, which may still be empty", async () => {
+    const result = await call("tools/call", { name: "search_writing", arguments: {} });
+    assert.equal(result.structuredContent.page, "https://latina.dev/writing");
+    const { posts, total } = result.structuredContent;
+    assert.equal(posts.length, Math.min(total, 10));
   });
 
   it("searches real members and gets a profile", async () => {
