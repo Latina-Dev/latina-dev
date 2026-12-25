@@ -11,7 +11,9 @@ const pages = [
   "/add-member",
   "/profile",
   "/privacy",
+  "/built-with",
   "/survey",
+  "/use-with-ai",
 ];
 
 for (const path of pages) {
@@ -45,6 +47,28 @@ test("find support shows results for the chosen stage and need", async ({ page }
   await expect(page.getByRole("heading", { level: 2, name: /A job for when/ })).toBeVisible();
   await expect(page).toHaveURL(/stage=working&need=job/);
 
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+});
+
+test("use with AI page copies the MCP address", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/use-with-ai");
+  // Retry the click: a click that lands before React hydrates the button does nothing
+  await expect(async () => {
+    await page.getByRole("button", { name: "Copy MCP server address" }).click();
+    await expect(page.getByRole("status").getByText("MCP server address copied")).toBeAttached({
+      timeout: 1000,
+    });
+  }).toPass();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("https://latina.dev/mcp");
+});
+
+test("use with AI page has no serious accessibility issues on a phone", async ({ page }) => {
+  // The code samples scroll sideways only at phone widths
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/use-with-ai");
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });

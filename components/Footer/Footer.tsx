@@ -10,17 +10,28 @@ const links = [
   { href: "https://www.linkedin.com/company/latina-dev/", label: "LinkedIn", external: true },
   { href: joinPath, label: joinLabel },
   { href: "/profile", label: "Edit your profile" },
+  { href: "/use-with-ai", label: "Use with AI" },
   { href: "https://docs.latina.dev", label: "Contribute", external: true },
   {
     href: "https://6472ce8643c60096810af8c0-xxywyuqilq.chromatic.com/",
     label: "Storybook",
     external: true,
   },
+  { href: "/built-with", label: "Built with" },
   {
     href: "https://github.com/Latina-Dev/latina-dev/blob/main/.github/CODE_OF_CONDUCT.md",
     label: "Code of conduct",
     external: true,
   },
+];
+
+// Plain links in the page body, because agents find llms.txt by following links, not by guessing the path.
+// These are text and JSON routes, not pages, so they use <a> to keep the router from prefetching them.
+const agentLinks = [
+  { href: "/llms.txt", label: "llms.txt" },
+  { href: "/resources.md", label: "Resources (Markdown)" },
+  { href: "/members.json", label: "Members (JSON)" },
+  { href: "https://docs.latina.dev/pages/mcp-server", label: "MCP server", external: true },
 ];
 
 const Footer = () => {
@@ -49,6 +60,22 @@ const Footer = () => {
               {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {link.label}
             </Link>
+          ))}
+        </nav>
+        <nav aria-labelledby="footer-agents-label" className={styles.agents}>
+          <span id="footer-agents-label" className={styles.agentsLabel}>
+            For AI agents
+          </span>
+          {agentLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              {link.label}
+              {link.external ? (
+                <span className={styles.visuallyHidden}> (opens in a new tab)</span>
+              ) : null}
+            </a>
           ))}
         </nav>
         <Link
