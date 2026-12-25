@@ -24,9 +24,9 @@ Every keyword in a query must match. Matching ignores case and accents, so `mexi
 
 ## Add it to your assistant
 
-Custom connectors depend on your plan: Claude and ChatGPT only offer them on some plans, and in a ChatGPT workspace an admin may need to allow developer mode.
+There is a step-by-step version of this section for non-developers at [latina.dev/use-with-ai](https://latina.dev/use-with-ai). Custom connectors depend on your plan: every Claude plan can add them (Free allows one), and ChatGPT offers them on Business, Enterprise and Edu, where an admin or owner may need to add the server.
 
-**Claude (claude.ai and the desktop app):** go to Settings → Connectors → Add custom connector, name it Latina Dev and paste `https://latina.dev/mcp`.
+**Claude (claude.ai and the desktop app):** go to Customize → Connectors → Add custom connector, name it Latina Dev, paste `https://latina.dev/mcp` and choose No sign-in if asked.
 
 **Claude Code:**
 
@@ -34,7 +34,7 @@ Custom connectors depend on your plan: Claude and ChatGPT only offer them on som
 claude mcp add --transport http latina-dev https://latina.dev/mcp
 ```
 
-**ChatGPT:** turn on developer mode in Settings → Apps → Advanced settings, then create an app with the URL `https://latina.dev/mcp` and no authentication.
+**ChatGPT (web):** go to Plugins → + → Add custom MCP server, paste `https://latina.dev/mcp`, choose No authentication, accept the warning, select Create as a plugin and install it. In a chat, type `@` and pick Latina Dev. These menu names follow [OpenAI's guide](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) and may differ on your plan.
 
 **Cursor** (`.cursor/mcp.json`):
 

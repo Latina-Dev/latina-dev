@@ -19,6 +19,8 @@ interface PageMetadataOptions {
   // Leave false for routes with their own opengraph-image file, which Next.js adds itself
   defaultImage?: boolean;
   type?: "website" | "profile";
+  // Path of the page's Markdown twin, e.g. /resources.md, advertised with <link rel="alternate" type="text/markdown">
+  markdownPath?: string;
 }
 
 // Next.js replaces the parent's openGraph and twitter objects instead of merging them,
@@ -30,6 +32,7 @@ export function pageMetadata({
   absolute = false,
   defaultImage = true,
   type = "website",
+  markdownPath,
 }: PageMetadataOptions): Metadata {
   const socialTitle = absolute ? title : `${title} | ${siteName}`;
   const images = defaultImage ? [defaultSocialImage] : undefined;
@@ -37,7 +40,10 @@ export function pageMetadata({
   return {
     title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(markdownPath ? { types: { "text/markdown": markdownPath } } : {}),
+    },
     openGraph: {
       type,
       url: new URL(path, siteUrl).toString(),

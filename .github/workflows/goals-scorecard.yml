@@ -1,0 +1,68 @@
+name: Goals scorecard
+
+# Opens a monthly issue assigned to Frances with progress on the year's goals (lib/goals.ts).
+# Member numbers come from data/members; referral clicks come from Vercel Web Analytics when the
+# VERCEL_TOKEN repository secret is set. Numbers with no API (LinkedIn followers, survey responses,
+# funding) are listed for Frances to add by hand.
+
+on:
+  schedule:
+    - cron: "0 15 3 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to report, as YYYY-MM (default: last month)"
+        required: false
+
+permissions:
+  contents: read
+
+# One run at a time, so two runs can't both pass the duplicate check and open the same issue
+concurrency:
+  group: goals-scorecard
+  cancel-in-progress: false
+
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      VERCEL_TEAM_ID: team_ytoDN6eSOgb1lUfjj7mCv0Wo
+      VERCEL_PROJECT_ID: prj_yXvuaZGfdXuRoXhoJAyDMILcHuMB
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the scorecard
+        env:
+          MONTH: ${{ inputs.month }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npx tsx scripts/goals-scorecard.ts "$MONTH"
+          if [ -f goals-scorecard/issue.md ]; then cat goals-scorecard/issue.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Open the issue
+        if: hashFiles('goals-scorecard/issue.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create goals --color 9e0001 --description "Monthly progress on the year's goals" --force
+          title="$(cat goals-scorecard/title.txt)"
+          # A re-run for the same month shouldn't open a second issue
+          # Listing first means a failed lookup stops the job instead of opening a duplicate
+          existing="$(gh issue list --label goals --state all --limit 100 --json title --jq '.[].title')"
+          if grep -Fxq "$title" <<< "$existing"; then
+            echo "A scorecard for this month already exists" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh issue create --title "$title" --label goals --assignee FrancesCoronel --body-file goals-scorecard/issue.md

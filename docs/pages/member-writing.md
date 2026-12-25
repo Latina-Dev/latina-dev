@@ -8,6 +8,8 @@ Posts are never copied onto latina.dev. Every entry links out to the author's ow
 
 ## How a post gets listed
 
+The daily run in step 2 and the Slack takedown aren't live yet. They come with the Slack feeds in [#323](https://github.com/Latina-Dev/latina-dev/pull/323). Until then, adding a blog saves it on the profile but doesn't list any posts.
+
 1. A member adds her blog, or its RSS or Atom feed, to the `blog` field of her profile at [latina.dev/profile](https://latina.dev/profile).
 2. Once a day, a GitHub Action reads every member's feed, shares new posts in the Latina Dev Slack's `#member-posts` channel, and writes up to 50 of her newest posts to `data/writing/<member-slug>.json` through a pull request.
 3. When that pull request merges, the site redeploys and the posts appear on `/writing`, on her profile, in the feeds below and in the MCP server.

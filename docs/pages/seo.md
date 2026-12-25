@@ -6,17 +6,17 @@ Latina Dev is built so search engines (Google, Bing) and AI search tools (ChatGP
 
 ## What the site publishes for crawlers
 
-| URL                                                | What it is                                                                                   |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [`/robots.txt`](https://latina.dev/robots.txt)     | Allows all crawlers, names the main search and AI crawlers explicitly, and links the sitemap |
-| [`/sitemap.xml`](https://latina.dev/sitemap.xml)   | The main pages and every member profile page                                                 |
-| [`/llms.txt`](https://latina.dev/llms.txt)         | A short Markdown summary of the site for AI tools                                            |
-| [`/members.json`](https://latina.dev/members.json) | The directory as JSON (see [Members Data Feed](/pages/members-feed))                         |
-
-| [`/resources.md`](https://latina.dev/resources.md) | Every resource as Markdown, with its type, career stage and audience |
-| [`/ergs.json`](https://latina.dev/ergs.json) | Every ERG as JSON |
-| [`/ergs.md`](https://latina.dev/ergs.md) | Every ERG as Markdown |
-| [`/resources.json`](https://latina.dev/resources.json) | The same list as JSON, plus counts per type and stage |
+| URL                                                    | What it is                                                                                          |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| [`/robots.txt`](https://latina.dev/robots.txt)         | Allows all crawlers, names the main search and AI crawlers explicitly, and links the sitemap        |
+| [`/sitemap.xml`](https://latina.dev/sitemap.xml)       | The main pages and every member profile page                                                        |
+| [`/llms.txt`](https://latina.dev/llms.txt)             | A short Markdown summary of the site for AI tools                                                   |
+| [`/members.json`](https://latina.dev/members.json)     | The directory as JSON (see [Members Data Feed](/pages/members-feed))                                |
+| [`/members.md`](https://latina.dev/members.md)         | Every member profile as one Markdown file, with bios (see [Members Data Feed](/pages/members-feed)) |
+| [`/resources.md`](https://latina.dev/resources.md)     | Every resource as Markdown, with its type, career stage and audience                                |
+| [`/ergs.json`](https://latina.dev/ergs.json)           | Every ERG as JSON                                                                                   |
+| [`/ergs.md`](https://latina.dev/ergs.md)               | Every ERG as Markdown                                                                               |
+| [`/resources.json`](https://latina.dev/resources.json) | The same list as JSON, plus counts per type and stage                                               |
 
 The code lives in `app/robots.ts`, `app/sitemap.ts` and `public/llms.txt`.
 
@@ -75,7 +75,7 @@ To check a page, paste its URL into Google's [Rich Results Test](https://search.
 
 ## Social previews
 
-Every page sets Open Graph and Twitter card tags through `pageMetadata()` in `lib/pageMetadata.ts`. Next.js replaces the layout's `openGraph` and `twitter` objects when a page sets its own, so new pages should build their metadata with that helper rather than by hand. It sets the title, description, canonical URL, Open Graph URL, site name and a `summary_large_image` card.
+Every page sets Open Graph and Twitter card tags through `pageMetadata()` in `lib/pageMetadata.ts`. Next.js replaces the layout's `openGraph` and `twitter` objects when a page sets its own, so new pages should build their metadata with that helper rather than by hand. It sets the title, description, canonical URL, Open Graph URL, site name and a `summary_large_image` card. Pass `markdownPath` (for example `/resources.md`) to advertise the page's Markdown version with `<link rel="alternate" type="text/markdown">`.
 
 Most pages share `/img/featured-image.png`. Profile pages get their own 1200×630 image from `app/members/[slug]/opengraph-image.tsx`, generated at build time with the member's photo, name, level and affiliation (when they have one) on Latina Dev branding. To preview one, run the site and open `/members/<slug>/opengraph-image`.
 

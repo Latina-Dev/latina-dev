@@ -21,7 +21,12 @@ import type { Metadata } from "next";
 const title = "Resources and communities for Latina software engineers";
 const description = `${resourceCount} communities, programs, job boards, conferences and reads for Latina software engineers at every stage, from K-12 coding programs to engineering leadership.`;
 
-export const metadata: Metadata = pageMetadata({ title, description, path: resourcesPath });
+export const metadata: Metadata = pageMetadata({
+  title,
+  description,
+  path: resourcesPath,
+  markdownPath: `${resourcesPath}.md`,
+});
 
 export default function ResourcesPage() {
   const guides = getGuides();

@@ -165,6 +165,12 @@ describe("feeds and search", () => {
     assert.match(rss, /<atom:link href="https:\/\/latina\.dev\/writing\.xml"/);
   });
 
+  it("drops characters that would make the RSS invalid XML", () => {
+    const [first] = posts;
+    const rss = writingRss([{ ...first, title: "A\u0001B 👩🏽‍💻" }]);
+    assert.match(rss, /<title>AB 👩🏽‍💻<\/title>/);
+  });
+
   it("describes the page as a list of blog posts by members", () => {
     const data = writingJsonLd(posts);
     const first = data.mainEntity.itemListElement[0].item;

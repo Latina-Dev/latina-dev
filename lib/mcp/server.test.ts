@@ -90,7 +90,8 @@ describe("/mcp", () => {
   it("searches member writing, which may still be empty", async () => {
     const result = await call("tools/call", { name: "search_writing", arguments: {} });
     assert.equal(result.structuredContent.page, "https://latina.dev/writing");
-    assert.equal(result.structuredContent.total, result.structuredContent.posts.length);
+    const { posts, total } = result.structuredContent;
+    assert.equal(posts.length, Math.min(total, 10));
   });
 
   it("searches real members and gets a profile", async () => {

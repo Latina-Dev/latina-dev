@@ -205,8 +205,12 @@ export const writingJsonLd = (posts: WritingPost[]) => ({
   },
 });
 
+// Control characters and lone surrogates XML 1.0 doesn't allow, even escaped
+const invalidXml = /[^\t\n\r\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu;
+
 const escapeXml = (value: string) =>
   value
+    .replace(invalidXml, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

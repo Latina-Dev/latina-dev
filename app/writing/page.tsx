@@ -94,8 +94,9 @@ export default function WritingPage() {
           <h2 id="get-listed">Write a blog? Get it listed</h2>
           <p>
             Add your blog or its RSS feed to your <Link href="/profile">Latina Dev profile</Link>.
-            Your new posts show up here, on your profile and in the members&apos; Slack. Not in the
-            directory yet? <Link href="/add-member">Add your profile</Link>.
+            Once automatic listing is live, your new posts will show up here, on your profile and in
+            the members&apos; Slack. Not in the directory yet?{" "}
+            <Link href="/add-member">Add your profile</Link>.
           </p>
         </aside>
       </div>

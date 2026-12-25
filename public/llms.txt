@@ -4,12 +4,16 @@
 
 Each member has a profile page at https://latina.dev/members/<slug> with their level and LinkedIn. Profiles may also include an affiliation, countries of heritage, and links to GitHub, X and a personal site, when the member has added them.
 
+Pages with a Markdown version advertise it with `<link rel="alternate" type="text/markdown">`: /members.md, /resources.md, /ergs.md and /questions.md.
+
 ## Directory
 
 - [Members](https://latina.dev/members): every member in the directory, with links to their profile pages
+- [Members as Markdown](https://latina.dev/members.md): every member profile in one file, with level, affiliation, countries of heritage, what they're open to, links and bio
 - [Members data feed](https://latina.dev/members.json): the same directory as JSON, built from the site's data files
 - [About Latina Dev](https://latina.dev/#about): what the community is and who it is for
 - [MCP server](https://latina.dev/mcp): a public, read-only Model Context Protocol server (Streamable HTTP, no auth) with tools to search members, to search resources by keyword, category, type, career stage and audience, to search Latinx employee resource groups by company, to search career questions members answered, and to search blog posts members wrote. Setup: https://docs.latina.dev/pages/mcp-server
+- [Use Latina Dev with your AI assistant](https://latina.dev/use-with-ai): step-by-step setup for Claude, ChatGPT, Claude Code, Cursor and VS Code, the MCP address to copy, a prompt for assistants without connectors, and example questions
 - [Add your profile](https://latina.dev/add-member): how a Latina software engineer can join the directory
 
 ## Resources
