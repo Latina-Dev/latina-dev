@@ -18,3 +18,15 @@ export const McpAddress: Story = {
     label: "MCP server address",
   },
 };
+
+export const ConfigFile: Story = {
+  args: {
+    value: `{
+  "mcpServers": {
+    "latina-dev": { "url": "https://latina.dev/mcp" }
+  }
+}`,
+    label: "Cursor settings",
+    multiline: true,
+  },
+};

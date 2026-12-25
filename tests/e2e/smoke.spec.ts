@@ -63,6 +63,12 @@ test("use with AI page copies the MCP address", async ({ page, context, browserN
     });
   }).toPass();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("https://latina.dev/mcp");
+
+  // Config files keep their line breaks when copied
+  await page.getByRole("button", { name: "Copy VS Code settings" }).click();
+  await expect(page.getByRole("status").getByText("VS Code settings copied")).toBeAttached();
+  const vscode = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(vscode.servers["latina-dev"].url).toBe("https://latina.dev/mcp");
 });
 
 test("use with AI page has no serious accessibility issues on a phone", async ({ page }) => {

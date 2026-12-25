@@ -17,6 +17,33 @@
   user-select: all;
 }
 
+/* Config files: full width so long lines fit, with the button under the code */
+.multiline {
+  flex-direction: column;
+  max-width: none;
+}
+
+.multiline .button {
+  align-self: flex-end;
+  border-top: 1px solid var(--border-strong);
+}
+
+.block {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.block:focus-visible {
+  outline: 3px solid var(--text-brand);
+  outline-offset: -3px;
+}
+
 .button {
   flex: none;
   min-width: 88px;
