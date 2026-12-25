@@ -26,6 +26,7 @@
 .multiline .button {
   align-self: flex-end;
   border-top: 1px solid var(--border-strong);
+  border-left: 0;
 }
 
 .block {
