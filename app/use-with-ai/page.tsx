@@ -205,18 +205,14 @@ export default function UseWithAiPage() {
               Add this to <code>.cursor/mcp.json</code> in your project, or{" "}
               <code>~/.cursor/mcp.json</code> for every project.
             </p>
-            <pre className={styles.code} tabIndex={0} role="region" aria-label="Cursor settings">
-              <code>{cursorConfig}</code>
-            </pre>
+            <CopyField value={cursorConfig} label="Cursor settings" multiline />
             <PlatformHeading id="vs-code" level={3} icon={<FontAwesomeIcon icon={faCode} />}>
               VS Code
             </PlatformHeading>
             <p>
               Add this to <code>.vscode/mcp.json</code>.
             </p>
-            <pre className={styles.code} tabIndex={0} role="region" aria-label="VS Code settings">
-              <code>{vscodeConfig}</code>
-            </pre>
+            <CopyField value={vscodeConfig} label="VS Code settings" multiline />
           </section>
 
           <section aria-labelledby="any-assistant">

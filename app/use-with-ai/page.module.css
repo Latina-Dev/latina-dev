@@ -91,21 +91,6 @@
   color: var(--text-muted);
 }
 
-.code {
-  padding: 16px;
-  border: 1px solid var(--border-default);
-  background: var(--surface-card-tint);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  overflow-x: auto;
-}
-
-.code:focus-visible {
-  outline: 3px solid var(--text-brand);
-  outline-offset: 2px;
-}
-
 .body .more {
   margin-top: 56px;
   padding-top: 24px;

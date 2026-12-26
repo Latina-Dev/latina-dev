@@ -7,12 +7,13 @@ import styles from "./CopyField.module.css";
 interface Props {
   value: string;
   label: string; // what is copied, for screen readers, e.g. "MCP server address"
+  multiline?: boolean; // keep line breaks and scroll sideways, for config files
 }
 
 const buttonText = { idle: "Copy", copied: "Copied", failed: "Copy failed" };
 
 /** A read-only value with a button that copies it, such as the MCP server address */
-export default function CopyField({ value, label }: Props) {
+export default function CopyField({ value, label, multiline = false }: Props) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -34,8 +35,15 @@ export default function CopyField({ value, label }: Props) {
 
   return (
     <div>
-      <div className={styles.field}>
-        <code className={styles.value}>{value}</code>
+      <div className={multiline ? `${styles.field} ${styles.multiline}` : styles.field}>
+        {multiline ? (
+          // Focusable so keyboard users can scroll a long line into view
+          <pre className={styles.block} tabIndex={0} role="region" aria-label={label}>
+            <code>{value}</code>
+          </pre>
+        ) : (
+          <code className={styles.value}>{value}</code>
+        )}
         <button type="button" className={styles.button} onClick={copy}>
           {/* The name stays "Copy …" so screen readers hear the result once, from the status below */}
           <span aria-hidden="true">{buttonText[status]}</span>
