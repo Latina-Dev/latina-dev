@@ -20,6 +20,8 @@ Before negotiating, research what the market pays for your role:
 - [Comprehensive.io](https://www.comprehensive.io/) - Pay range tracker crowdsourced from real employees
 - [Rora](https://www.teamrora.com/?utm_source=techinterviewhandbook&utm_medium=referral&utm_content=) - Salary negotiation coaching for tech professionals
 
+If you have two offers in hand, compare the recurring compensation separately from a one-time signing bonus. The [Second Summit offer comparison calculator](https://secondsummit.ai/tools/offer-comparison/) shows first-year and ongoing totals side by side. Try setting the estimated bonus to zero to see how much your decision depends on it.
+
 ## Fearless Salary Negotiaton
 
 To really learn how to negotiate your salary, I would read that book [Fearless Salary Negotiation](http://fearlesssalarynegotiation.com/).
