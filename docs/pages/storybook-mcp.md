@@ -26,9 +26,9 @@ The following components currently have stories (check `components/**/*.stories.
 
 | Component      | Story file                                         |
 | -------------- | -------------------------------------------------- |
-| `ButtonLink`   | `components/ButtonLink/ButtonLink.stories.tsx`     |
+| `ButtonLink`   | `components/ButtonLink/ButtonLink.stories.ts`      |
 | `MemberCard`   | `components/MemberCard/MemberCard.stories.tsx`     |
-| `CountryFlags` | `components/CountryFlags/CountryFlags.stories.tsx` |
+| `CountryFlags` | `components/CountryFlags/CountryFlags.stories.ts`  |
 
 ## MCP config
 
