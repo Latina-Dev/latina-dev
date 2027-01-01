@@ -39,6 +39,7 @@ Here are some websites you can use when looking for open positions.
 - [Dev.to Listings](https://dev.to/listings)
 - [DiversifyTech.co](https://www.diversifytech.co/job-board/)
 - [Dribbble Jobs](https://dribbble.com/jobs) 🎨
+- [FreshRemoteRoles](https://freshremoteroles.com/) - fully remote jobs checked before listing and updated daily from company career pages
 - [GarysGuide](http://www.garysguide.com/jobs)
 - [Glassdoor Jobs](https://www.glassdoor.com/index.htm)
 - [Hanzilla Jobs](https://jobs.hanzilla.co/new-grad/) 🎓 - daily-updated Canadian student and recent-grad roles across internships, co-ops, new grad, junior, and entry-level positions
