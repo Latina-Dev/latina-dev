@@ -65,7 +65,7 @@
     "@storybook/addon-a11y": "^10.6.5",
     "@storybook/addon-docs": "^10.6.5",
     "@storybook/addon-links": "^10.6.5",
-    "@storybook/addon-mcp": "^10.6.5",
+    "@storybook/addon-mcp": "^11.1.0",
     "@storybook/nextjs": "^10.6.5",
     "@storybook/react": "^10.6.5",
     "autoprefixer": "^10.7.1",
